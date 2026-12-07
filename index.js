@@ -54,28 +54,6 @@ class ActiveSkill {
         if(posTriggers) posTriggers.forEach(pos => this.posTriggers.push(new SkillEffect(...pos)))
         if(negTriggers) negTriggers.forEach(neg => this.negTriggers.push(new SkillEffect(...neg)))
     }
-
-    displaySkill() {
-        let fullstring = this.name, posString = "", negString = ""
-        if (this.posTriggers.length) {
-            posString = ",["
-            this.posTriggers.forEach((pos,i) => {
-                if(i) posString += "||";
-                posString+= "{" + pos.name + "|" + pos.req + "|" + pos.desc + "}";
-            })
-            posString += "]"
-        }
-        if(this.negTriggers.length) {
-            negString = ",["
-            this.negTriggers.forEach((neg,i) => {
-                if(i) negString += "||";
-                negString+= "{" + neg.name + "|" + neg.req + "|" + neg.desc + "}";
-            })
-            negString += "]"
-        }
-        fullstring += posString + negString
-        return fullstring
-    }
 }
 
 class SkillEffect {
@@ -259,9 +237,6 @@ function filterArray() {
     fillSelect();
 }
 
-// --------------------------------------
-// --- NEEDED: ACTIVE SKILL FUNCTION ---
-// --------------------------------------
 
 // ------------------------------------
 // --- NEEDED: DECO SELECT FUNCTION ---
@@ -462,7 +437,8 @@ function updateSkills() {
                     // Populate new skillRow
                     for (let k = 0; k < 8; k++) {
                         skillRow.insertCell(k);
-                        skillRow.children[k].textContent = "-";
+                        skillRow.cells[k].textContent = "-";
+                        if (k == 7) { skillRow.cells[7].classList.add("skill-name")}
                     }
                     skillRow.children[0].textContent = skill.name
                     skillRow.children[armor.armor].textContent = skill.points;
@@ -524,7 +500,65 @@ function totalSkills() {
     Array.from(skillBox.rows)
         .sort((a, b) => b.cells[6].textContent - a.cells[6].textContent)
         .forEach(tr => skillBox.appendChild(tr));
+
+    checkSkillActivation();
 }
+
+// --------------------------------------
+// --- NEEDED: ACTIVE SKILL FUNCTION ---
+// --------------------------------------
+
+function checkSkillActivation() {
+    const skillBox = document.getElementById("skill-box-body");
+    let skillRow, rowTotal = 0, aSkillCell;
+
+    for (let i = 0; i < skillBox.rows.length; i++) {
+        skillRow = skillBox.rows[i];
+        const skillName = skillRow.cells[0].textContent
+        aSkillCell = skillRow.cells[7];
+        const activeSkill = activeSkillArray.find(skill => skill.name == skillName)
+        
+        if (skillName != "Torso Up") { rowTotal = parseInt(skillRow.cells[6].textContent) }
+
+        console.log(rowTotal)
+
+        if (rowTotal > 0) { 
+            let activate = false, i = 0;
+
+            while(activate == false && i < activeSkill.posTriggers.length) {
+                if(rowTotal >= activeSkill.posTriggers[i].req) {
+                    activate = true;
+
+                    let aSkillDesc = document.createElement("span")
+                    aSkillDesc.classList.add("skill-desc")
+                    aSkillDesc.textContent = activeSkill.posTriggers[i].desc;
+
+                    aSkillCell.textContent = activeSkill.posTriggers[i].name;
+                    aSkillCell.appendChild(aSkillDesc);
+                }
+                i++;
+            }
+        } else if (rowTotal < 0 && activeSkill.negTriggers.length > 0) {
+            let activate = false, i = activeSkill.negTriggers.length - 1;
+
+            while(activate == false && i >= 0) {
+                if(rowTotal <= activeSkill.negTriggers[i].req) {
+                    activate = true;
+
+                    let aSkillDesc = document.createElement("span")
+                    aSkillDesc.classList.add("skill-desc")
+                    aSkillDesc.textContent = activeSkill.negTriggers[i].desc;
+
+                    aSkillCell.textContent = activeSkill.negTriggers[i].name;
+                    aSkillCell.appendChild(aSkillDesc);
+                }
+
+                i--;
+            }
+        }
+    }
+}
+
 
 // Reads armor data file, splits each line of data into array of strings, feeds each string into
 // Armor constructor and adds each new Armor object to armorArray
