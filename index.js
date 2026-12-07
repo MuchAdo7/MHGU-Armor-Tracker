@@ -14,7 +14,7 @@ class Armor {
         this.dRes = parseInt(dRes);
         this.slots = parseInt(slots);
         this.skills = [];
-        this.decoSkills = [];
+        this.decos = [];
 
         if(skills) {
             const regex1 = /(?<=\[).+?(?=\])/g
@@ -26,7 +26,7 @@ class Armor {
             skillStringArray.forEach((skill) => this.skills.push(new Skill(...skill.split('|'))))
         }
 
-        if(!isNaN(this.slots)) this.decoSkills = Array.apply(null, Array(this.slots)).map(function(){ return new Skill() })
+        if(!isNaN(this.slots)) this.decos = Array.apply(null, Array(this.slots)).map(function(){})
     }
 }
 
@@ -130,7 +130,7 @@ let currentArmorSet = new ArmorSet();
 let filters = new Filters();
 
 // Array variables
-let armorArray = [], filteredArray = [], activeSkillArray = [];
+let armorArray = [], filteredArray = [], activeSkillArray = [], decoArray = [];
 
 // Detects when filter toggle is turned on/off, enables or disables associated filter and then calls filterArray function
 function filterToggle(filter, toggle) {
@@ -256,8 +256,27 @@ function filterArray() {
 }
 
 
+function fillDecoSelect(armor) {
+    const armorRow = document.getElementById("stat-box-body").rows[armor.armor - 1]
+    let slotSelects = armorRow.cells[8].querySelectorAll("select"), fDecoArray = [];
+
+    slotSelects.forEach(select => select.disabled = true);
+    for (let i = 0; i < armor.slots; i++) {
+        slotSelects[i].disabled = false;
+        fDecoArray = decoArray.filter(deco => deco.slots <= armor.slots)
+
+        fDecoArray.forEach((deco, j) => {
+            slotSelects[i].options[j+1] = new Option(deco.name, j+1)
+        })
+    }
+}
+
+// ---------------------------------------------
+// --- NEEDED: DECO SELECT VALIDATE FUNCTION ---
+// ---------------------------------------------
+
 // ------------------------------------
-// --- NEEDED: DECO SELECT FUNCTION ---
+// --- NEEDED: DECO ARMOR FUNCTION ---
 // ------------------------------------
 
 
@@ -323,6 +342,7 @@ function setArmor(armor) {
             // Set textContent for each cell in head row to values of selected head armor (act appropriately for other cases)
             for (let i = 0; i < hRow.childElementCount - 1; i++) hRow.children[i].textContent = Object.values(filteredArray[hSelect.value])[i+5]
             currentArmorSet.head = filteredArray[hSelect.value]
+            fillDecoSelect(currentArmorSet.head);
             if(currentArmorSet.head.skills[0].torsoUp) { checkTorsoUp(armor) }
             break;
         case 2:
@@ -332,6 +352,7 @@ function setArmor(armor) {
             chestP.textContent = filteredArray[cSelect.value].name
             for (let i = 0; i < cRow.childElementCount - 1; i++) cRow.children[i].textContent = Object.values(filteredArray[cSelect.value])[i+5]
             currentArmorSet.chest = filteredArray[cSelect.value]
+            fillDecoSelect(currentArmorSet.chest);
             checkTorsoUp(armor)
             break;
         case 3:
@@ -341,6 +362,7 @@ function setArmor(armor) {
             armsP.textContent = filteredArray[aSelect.value].name
             for (let i = 0; i < aRow.childElementCount - 1; i++) aRow.children[i].textContent = Object.values(filteredArray[aSelect.value])[i+5]
             currentArmorSet.arms = filteredArray[aSelect.value]
+            fillDecoSelect(currentArmorSet.arms);
             if(currentArmorSet.arms.skills[0].torsoUp) checkTorsoUp(armor)
             break;
         case 4:
@@ -350,6 +372,7 @@ function setArmor(armor) {
             waistP.textContent = filteredArray[wSelect.value].name
             for (let i = 0; i < wRow.childElementCount - 1; i++) wRow.children[i].textContent = Object.values(filteredArray[wSelect.value])[i+5]
             currentArmorSet.waist = filteredArray[wSelect.value]
+            fillDecoSelect(currentArmorSet.waist);
             if(currentArmorSet.waist.skills[0].torsoUp) checkTorsoUp(armor)
             break;
         case 5:
@@ -359,6 +382,7 @@ function setArmor(armor) {
             legsP.textContent = filteredArray[lSelect.value].name
             for (let i = 0; i < lRow.childElementCount - 1; i++) lRow.children[i].textContent = Object.values(filteredArray[lSelect.value])[i+5]
             currentArmorSet.legs = filteredArray[lSelect.value]
+            fillDecoSelect(currentArmorSet.legs);
             if(currentArmorSet.legs.skills[0].torsoUp) checkTorsoUp(armor)
             break;
     }
