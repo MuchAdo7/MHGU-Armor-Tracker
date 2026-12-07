@@ -1,0 +1,25 @@
+[{Carving|3}||{Bubble|3}||{Water Atk|3}]
+[{Carving|3}||{Bubble|3}||{Water Atk|1}]
+[{Carving|4}||{Bubble|2}||{Water Atk|2}]
+[{Carving|5}||{Bubble|2}||{Water Atk|3}]
+
+[{Transporter|6}||{Heat Res|2}]
+[{Transporter|3}||{Heat Res|4}]
+[{Transporter|4}||{Heat Res|4}]
+
+[{Survivor|10}]
+
+[{Mycology|3}||{Eating|1}]
+[{Mycology|2}||{Eating|1}]
+[{Mycology|3}||{Eating|2}]
+[{Mycology|2}||{Eating|1}]
+[{Mycology|5}||{Eating|1}]
+
+[{Potential|9}||{Protection|-3}]
+
+[{Psychic|10}]
+[{Perception|10}]
+
+[{Hearing|10}||{Protection|-5}]
+
+[{Combo Plus|10}]

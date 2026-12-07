@@ -1,0 +1,590 @@
+class Armor {
+    constructor(rarity,armor,type,gender,name,defMin,defMax,fRes,wRes,tRes,iRes,dRes,slots,skills) {
+        this.rarity = parseInt(rarity);
+        this.armor = parseInt(armor);
+        this.type = parseInt(type);
+        this.gender = parseInt(gender);
+        this.name = name;
+        this.defMin = parseInt(defMin);
+        this.defMax = parseInt(defMax);
+        this.fRes = parseInt(fRes);
+        this.wRes = parseInt(wRes);
+        this.tRes = parseInt(tRes);
+        this.iRes = parseInt(iRes);
+        this.dRes = parseInt(dRes);
+        this.slots = parseInt(slots);
+        this.skills = [];
+        this.decoSkills = [];
+
+        if(skills) {
+            const regex1 = /(?<=\[).+?(?=\])/g
+            const regex2 = /(?<=\{).+?(?=\})/g
+            const skillString = skills.match(regex1)[0];
+            let skillStringArray = [];
+    
+            skillString.split('||').forEach((skillString) => skillStringArray.push(skillString.match(regex2)[0]))
+            skillStringArray.forEach((skill) => this.skills.push(new Skill(...skill.split('|'))))
+        }
+
+        if(!isNaN(this.slots)) this.decoSkills = Array.apply(null, Array(this.slots)).map(function(){ return new Skill() })
+    }
+}
+
+class Skill {
+    constructor(name = null, points = 0) {
+        this.name = name;
+        this.points;
+        this.torsoUp = false;
+
+        if (!isNaN(points)) {
+            this.points = parseInt(points)
+        } else {
+            this.points = "\u2713";
+            this.torsoUp = true
+        }
+    }
+}
+
+class ActiveSkill {
+    constructor(name = "", posTriggers = null, negTriggers = null) {
+        this.name = name;
+        this.posTriggers = [];
+        this.negTriggers = [];
+
+        if(posTriggers) posTriggers.forEach(pos => this.posTriggers.push(new SkillEffect(...pos)))
+        if(negTriggers) negTriggers.forEach(neg => this.negTriggers.push(new SkillEffect(...neg)))
+    }
+
+    displaySkill() {
+        let fullstring = this.name, posString = "", negString = ""
+        if (this.posTriggers.length) {
+            posString = ",["
+            this.posTriggers.forEach((pos,i) => {
+                if(i) posString += "||";
+                posString+= "{" + pos.name + "|" + pos.req + "|" + pos.desc + "}";
+            })
+            posString += "]"
+        }
+        if(this.negTriggers.length) {
+            negString = ",["
+            this.negTriggers.forEach((neg,i) => {
+                if(i) negString += "||";
+                negString+= "{" + neg.name + "|" + neg.req + "|" + neg.desc + "}";
+            })
+            negString += "]"
+        }
+        fullstring += posString + negString
+        return fullstring
+    }
+}
+
+class SkillEffect {
+    constructor(name, req, desc) {
+        this.name = name;
+        this.req = parseInt(req);
+        this.desc = desc
+    }
+}
+
+class Filters {
+    constructor() {
+        this.rarity = false;
+        this.type = false;
+        this.gender = false;
+        this.slots = false;
+        this.skills = false;
+    }
+
+    *getFilters() {
+        yield this.rarity;
+        yield this.type;
+        yield this.gender;
+        yield this.slots;
+        yield this.skills;
+    }
+}
+
+// -------------------------------------
+// --- NEEDED: SELECTED ARMOR OBJECT ---
+// -------------------------------------
+
+class ArmorSet {
+        constructor(blank = new Armor(0,0,0,0,0,0,0,0,0,0,0,0,0), 
+                head = blank, 
+                chest = blank, 
+                arms = blank, 
+                waist = blank, 
+                legs = blank) {
+        this.empty = blank;
+        this.head = head;
+        this.chest = chest;
+        this.arms = arms;
+        this.waist = waist;
+        this.legs = legs;
+    }
+}
+
+// Test variables to make sure systems work, delete once no longer needed
+
+// --- GLOBAL VARIABLES ---
+// Object variables
+
+let currentArmorSet = new ArmorSet();
+let filters = new Filters();
+
+// Array variables
+let armorArray = [], filteredArray = [], activeSkillArray = [];
+
+// Detects when filter toggle is turned on/off, enables or disables associated filter and then calls filterArray function
+function filterToggle(filter, toggle) {
+    switch(filter){
+        case "r":
+            const rFilter = document.getElementById("rarity-select")
+            filters.rarity = false;
+            rFilter.disabled = true;
+            if (toggle.checked) {
+                filters.rarity = true;
+                rFilter.disabled = false;
+            }
+            break;
+        case "t":
+            const tFilters = document.querySelectorAll("input[name=type]")
+            filters.type = false;
+            tFilters.forEach(filter => filter.disabled = true)
+            if (toggle.checked) {
+                filters.type = true;
+                tFilters.forEach(filter => filter.disabled = false)
+            }
+            break;
+        case "g":
+            const gFilters = document.querySelectorAll("input[name=gender]")
+            filters.gender = false;
+            gFilters.forEach(filter => filter.disabled = true)
+            if (toggle.checked) {
+                filters.gender = true;
+                gFilters.forEach(filter => filter.disabled = false)
+            }
+            break;
+        case "sl":
+            const slFilters = document.querySelectorAll("input[name=slots]")
+            filters.slots = false;
+            slFilters.forEach(filter => filter.disabled = true)
+            if (toggle.checked) {
+                filters.slots = true;
+                slFilters.forEach(filter => filter.disabled = false)
+            }
+            break;
+        case "sk":
+            const skFilter = document.getElementById("skill-select")
+            filters.skills = false;
+            skFilter.disabled = true;
+            if (toggle.checked) {
+                filters.skills = true;
+                skFilter.disabled = false;
+            }
+            break;
+    }
+
+    filterArray();
+}
+
+// Checks which filters are enabled/disabled and filters armorArray by enabled filters, 
+// saves to filteredArray and then calls fillSelect function
+function filterArray() {
+    const rFilter = document.getElementById("rarity-select").value
+    const tFilter = document.querySelector("input[name=type]:checked").value
+    const gFilter = document.querySelector("input[name=gender]:checked").value
+    const slFilter = document.querySelector("input[name=slots]:checked").value
+    const skFilter = document.getElementById("skill-select").value
+    let fArray = [];
+    filteredArray = armorArray;
+    
+    if (filters.rarity){
+        fArray = []
+        filteredArray.forEach(armor => { if(armor.rarity == rFilter) fArray.push(armor) })
+        filteredArray = fArray
+    }
+
+    if (filters.type){
+        fArray = []
+        filteredArray.forEach(armor => {
+            if(tFilter == "blade") {
+                if(armor.type == 0 || armor.type == 2) fArray.push(armor)
+            } else {
+                if(armor.type == 1 || armor.type == 2) fArray.push(armor)
+            }
+        })
+        filteredArray = fArray
+    }
+    
+    if (filters.gender) {
+        fArray = []
+        filteredArray.forEach(armor => {
+            if(gFilter == "male") {
+                if(armor.gender == 0 || armor.gender == 2) fArray.push(armor)
+            } else {
+                if(armor.gender == 1 || armor.gender == 2) fArray.push(armor)
+            }
+        })
+        filteredArray = fArray
+    }
+
+    if (filters.slots) {
+        fArray = []
+        filteredArray.forEach(armor => {
+            switch (slFilter) {
+                case "zero-slot":
+                    if (armor.slots == 0) fArray.push(armor)
+                    break;
+                case "one-slot":
+                    if (armor.slots == 1) fArray.push(armor)
+                    break;
+                case "two-slot":
+                    if (armor.slots == 2) fArray.push(armor)
+                    break
+                case "three-slot":
+                    if (armor.slots == 3) fArray.push(armor)
+                    break;
+            }
+        })
+        filteredArray = fArray
+    }
+
+    if (filters.skills) {
+        console.log(filteredArray.filter(armor => armor.skills.some(skill => skill.name == skFilter && skill.points > 0)))
+        fArray = filteredArray.filter(armor => armor.skills.some(skill => skill.name == skFilter && skill.points > 0))
+        filteredArray = fArray
+    }
+
+    fillSelect();
+}
+
+// --------------------------------------
+// --- NEEDED: ACTIVE SKILL FUNCTION ---
+// --------------------------------------
+
+// ------------------------------------
+// --- NEEDED: DECO SELECT FUNCTION ---
+// ------------------------------------
+
+
+// Clears armor selects before selects get refilled
+function clearSelect() {
+    const hSelect = document.getElementById('select-head');
+    const cSelect = document.getElementById('select-chest');
+    const aSelect = document.getElementById('select-arms');
+    const wSelect = document.getElementById('select-waist');
+    const lSelect = document.getElementById('select-legs');
+    const selects = [hSelect,cSelect,aSelect,wSelect,lSelect]
+
+    selects.forEach(select => {for(let j = select.options.length; j >= 0; j--) select.remove(j) })
+}
+
+// Fills select dropdowns with appropriate armor pieces
+function fillSelect() {
+    clearSelect();
+    filteredArray.forEach((armor, i) => {
+        switch(armor.armor) {
+            case 1:
+                const hSelect = document.getElementById('select-head');
+                hSelect.options[hSelect.options.length] = new Option(armor.name, i)
+                break;
+            case 2:
+                const cSelect = document.getElementById('select-chest');
+                cSelect.options[cSelect.options.length] = new Option(armor.name, i)
+                break;
+            case 3:
+                const aSelect = document.getElementById('select-arms');
+                aSelect.options[aSelect.options.length] = new Option(armor.name, i)
+                break;
+            case 4:
+                const wSelect = document.getElementById('select-waist');
+                wSelect.options[wSelect.options.length] = new Option(armor.name, i)
+                break;
+            case 5:
+                const lSelect = document.getElementById('select-legs');
+                lSelect.options[lSelect.options.length] = new Option(armor.name, i)
+                break;
+        }
+    })
+    for(let i = 0; i < filteredArray.length; i++) {
+    }
+}
+
+function fillSkillSelect() {
+    activeSkillArray.forEach((skill) => {
+        const skillSelect = document.getElementById('skill-select');
+        skillSelect.options[skillSelect.options.length] = new Option(skill.name, skill.name)
+    })
+
+}
+
+// Fills table information for selected armor piece
+function setArmor(armor) {
+    switch(armor) {
+        case 1:
+            const headP = document.getElementById("s-head")
+            const hSelect = document.getElementById("select-head");
+            const hRow = document.getElementById("head-row");
+            headP.textContent = filteredArray[hSelect.value].name
+            // Set textContent for each cell in head row to values of selected head armor (act appropriately for other cases)
+            for (let i = 0; i < hRow.childElementCount - 1; i++) hRow.children[i].textContent = Object.values(filteredArray[hSelect.value])[i+5]
+            currentArmorSet.head = filteredArray[hSelect.value]
+            if(currentArmorSet.head.skills[0].torsoUp) { checkTorsoUp(armor) }
+            console.log(currentArmorSet)
+            break;
+        case 2:
+            const chestP = document.getElementById("s-chest")
+            const cSelect = document.getElementById("select-chest");
+            const cRow = document.getElementById("chest-row");
+            chestP.textContent = filteredArray[cSelect.value].name
+            for (let i = 0; i < cRow.childElementCount - 1; i++) cRow.children[i].textContent = Object.values(filteredArray[cSelect.value])[i+5]
+            currentArmorSet.chest = filteredArray[cSelect.value]
+            checkTorsoUp(armor)
+            break;
+        case 3:
+            const armsP = document.getElementById("s-arms")
+            const aSelect = document.getElementById("select-arms");
+            const aRow = document.getElementById("arms-row");
+            armsP.textContent = filteredArray[aSelect.value].name
+            for (let i = 0; i < aRow.childElementCount - 1; i++) aRow.children[i].textContent = Object.values(filteredArray[aSelect.value])[i+5]
+            currentArmorSet.arms = filteredArray[aSelect.value]
+            if(currentArmorSet.arms.skills[0].torsoUp) checkTorsoUp(armor)
+            break;
+        case 4:
+            const waistP = document.getElementById("s-waist")
+            const wSelect = document.getElementById("select-waist");
+            const wRow = document.getElementById("waist-row");
+            waistP.textContent = filteredArray[wSelect.value].name
+            for (let i = 0; i < wRow.childElementCount - 1; i++) wRow.children[i].textContent = Object.values(filteredArray[wSelect.value])[i+5]
+            currentArmorSet.waist = filteredArray[wSelect.value]
+            if(currentArmorSet.waist.skills[0].torsoUp) checkTorsoUp(armor)
+            break;
+        case 5:
+            const legsP = document.getElementById("s-legs")
+            const lSelect = document.getElementById("select-legs");
+            const lRow = document.getElementById("legs-row");
+            legsP.textContent = filteredArray[lSelect.value].name
+            for (let i = 0; i < lRow.childElementCount - 1; i++) lRow.children[i].textContent = Object.values(filteredArray[lSelect.value])[i+5]
+            currentArmorSet.legs = filteredArray[lSelect.value]
+            if(currentArmorSet.legs.skills[0].torsoUp) checkTorsoUp(armor)
+            break;
+    }
+
+    clearSkills(armor);
+    updateSkills()
+    updateTotal();
+}
+
+// Adds stat totals of all armor pieces to show final build stats
+function updateTotal() {
+    const totalRow = document.getElementById("total-row");
+    const statTable = document.getElementById("stat-box-body");
+
+    // console.log(statTable)
+
+    // Reset Total Row before doing math
+    for(let i = 0; i < totalRow.childElementCount; i++) totalRow.children[i].textContent = "-";
+
+    // Run through Stat Table rows
+    for(let i = 0; i < statTable.childElementCount; i++) {
+        const childRow = statTable.children[i];
+
+        // Run through cells of each row
+        for (let j = 0; j < childRow.childElementCount; j++) {
+            const childCell = childRow.children[j]
+
+            if(childCell.textContent != "-") {
+                if(totalRow.children[j].textContent == "-") totalRow.children[j].textContent = "";
+                totalRow.children[j].textContent = parseInt(totalRow.children[j].textContent || 0) + parseInt(childCell.textContent)
+            }
+        }
+    }
+}
+
+// Recieves index for skill table column to be updated, hooks into skill table in HTML. If there are no skill points in cell
+// of selected column, move to next row. If skill points in cell of selected column, empty cell and then check other cells in
+// row. If no skill points found in row, delete row from table
+function clearSkills(col) {
+    const skillBox = document.getElementById("skill-box-body");
+    let skillRow;
+
+    // Run through rows of skillBox
+    for (let i = 0; i < skillBox.childElementCount; i++){
+        skillRow = skillBox.children[i];
+        if (skillRow.children[col].textContent != "-") {
+            skillRow.children[col].textContent = "-";
+
+            let j = 1, inUse = false;
+
+            // Run through cells of skillRow
+            while (j < skillRow.childElementCount - 3 && inUse == false) {
+                inUse = skillRow.children[j].textContent != "-";
+                j++;
+            }
+
+            if (!inUse) {
+                skillBox.removeChild(skillRow);
+                i--;
+            }
+        }
+    }
+}
+
+// Recieves index of specific armor piece, hooks into skill table in HTML. Runs through each skill on selected armor piece
+// and checks to see if skill exists already on the table. If yes, adds skill's points to table. If no, adds new row to
+// table for new skill and then adds skill's points
+function updateSkills() {
+    const skillBox = document.getElementById("skill-box-body");
+    const armorSet = Object.values(currentArmorSet);
+    let skillRow;
+
+    armorSet.forEach((armor) => {
+        if (armor.armor) {
+            //console.log(armor)
+            // Run through array of skills on armor
+            armor.skills.forEach(skill => {
+                let j = 0, found = false;
+
+                // Run through rows of skillBox
+                while (!found && j < skillBox.childElementCount) {
+                    skillRow = skillBox.children[j];
+                    found = skillRow.children[0].textContent == skill.name;
+                    j++;
+                }
+
+                if (found) {
+                        skillRow.children[armor.armor].textContent = skill.points;
+                    // }
+                } else {
+                    skillRow = skillBox.insertRow(j);
+
+                    // Populate new skillRow
+                    for (let k = 0; k < 8; k++) {
+                        skillRow.insertCell(k);
+                        skillRow.children[k].textContent = "-";
+                    }
+                    skillRow.children[0].textContent = skill.name
+                    skillRow.children[armor.armor].textContent = skill.points;
+                }
+            })
+        }
+    })
+
+    totalSkills()
+}
+
+function checkTorsoUp(selArmor) {
+    // console.log(armor)
+    let armorSet = Object.values(currentArmorSet)
+    console.log(armorSet)
+    if(selArmor == 2) {
+        armorSet.forEach(armor => {
+            if(armor.skills.length && armor.armor != 2 && armor.skills[0].torsoUp) {
+                //console.log("checking armor for Torso Up to copy chestpiece to")
+                for (let i = armor.skills.length; i > 1; i--) { 
+                    //console.log("Removed " + armor.skills[i])
+                    armor.skills.pop(i)
+                }
+                clearSkills(armor.armor)
+                armorSet[selArmor].skills.forEach(f => armor.skills.push(f))
+                console.log(armorSet[1])
+            }
+        })
+    } else { 
+        console.log(armorSet[selArmor].skills.length)
+        for (let i = armorSet[selArmor].skills.length; i > 1; i--) { 
+            //console.log("Removed " + armorSet[selArmor].skills[i])
+            armorSet[selArmor].skills.pop(i)
+        }
+        armorSet[2].skills.forEach(skill => armorSet[selArmor].skills.push(skill))
+    }
+    //console.log(armorSet)
+    currentArmorSet = new ArmorSet(...armorSet)
+}
+
+function totalSkills() {
+    const skillBox = document.getElementById("skill-box-body");
+    let skillRow, curChild, rowTotal, skillTotal;
+
+    for (let i = 0; i < skillBox.rows.length; i++) {
+        skillRow = skillBox.rows[i];
+        rowTotal = skillRow.cells[6];
+        skillTotal = 0;
+        for (let j = 1; j < skillRow.cells.length - 2; j++) {
+            curChild = skillRow.cells[j];
+            if(skillRow.firstChild.textContent != "Torso Up" && curChild.textContent != "-") {
+                skillTotal += parseInt(curChild.textContent)
+            }
+        }
+
+        rowTotal.textContent = skillTotal;
+    }
+
+    Array.from(skillBox.rows)
+        .sort((a, b) => b.cells[6].textContent - a.cells[6].textContent)
+        .forEach(tr => skillBox.appendChild(tr));
+}
+
+// Reads armor data file, splits each line of data into array of strings, feeds each string into
+// Armor constructor and adds each new Armor object to armorArray
+async function readArmorFile() {
+    try {
+        await fetch("./data/armor-data.txt")
+        .then(res => res.text())
+        .then(data => {
+            const stringArray = data.split('\n');
+
+            // Add new Armor objects for each string in stringArray
+            stringArray.forEach(string => { if(string.length > 10) armorArray.push(new Armor(...String.raw`${string}`.split(','))) })
+        })
+    } catch (error) {
+        console.error(error.message)
+    }
+
+    console.log(armorArray)
+    filterArray()
+}
+
+async function readSkillFile() {
+    let skillStringArray = []
+    let skillStringMatrix = []
+
+    try {
+        await fetch("./data/activeskill.txt")
+        .then(res => res.text())
+        .then(data => { skillStringArray = data.split(/\n(?=0)/g) })
+    } catch (error) {
+        console.error(error.message)
+    }
+
+    skillStringArray.forEach(skillString => skillStringMatrix.push(skillString.split('\n')))
+    skillStringMatrix.forEach(stringArray => {
+        let skillName, posEffectArray = [], negEffectArray = [];
+        stringArray.forEach(skillString => {
+            let skillType = skillString.split(",");
+            switch(parseInt(skillType[0])) {
+                case 0:
+                    skillName = skillType[1];
+                    break;
+                case 1:
+                    posEffectArray.push(skillType[1].split('|'))
+                    break;
+                case 2:
+                    negEffectArray.push(skillType[1].split('|'))
+                    break;
+            }
+        })
+
+        activeSkillArray.push(new ActiveSkill(skillName, posEffectArray, negEffectArray))
+    })
+
+    fillSkillSelect();
+}
+
+// On start up, scan armor data file and create array of armor pieces
+// Filter appropriate armor pieces to each dropdown select
+window.onload = function () {
+    readArmorFile();
+    readSkillFile();
+}

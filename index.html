@@ -1,0 +1,246 @@
+<!DOCTYPE html>
+<html>
+    <head>
+    <title>MHGU Armor Tracker</title>
+    <link rel="stylesheet" href="index.css"></link>
+    <script src="index.js"></script>
+</head>
+<body>
+    <header>
+        <h1>MHGU Armor Tracker</h1>
+    </header>
+
+    <section id="filter-box" class="box">
+        <section class="filter">
+            <input type="checkbox" id="skills-filter" onchange="filterToggle('r',this)">
+            <h3>Rarity</h3>
+            <div>
+                <label for="rarity-select">Select:</label>
+                <select name="rarity-select" id="rarity-select" onchange="filterArray()" disabled>
+                    <option name="Rarity 1" value=1>Rarity 1</option>
+                    <option name="Rarity 2" value=2>Rarity 2</option>
+                    <option name="Rarity 3" value=3>Rarity 3</option>
+                    <option name="Rarity 4" value=4>Rarity 4</option>
+                    <option name="Rarity 5" value=5>Rarity 5</option>
+                    <option name="Rarity 6" value=6>Rarity 6</option>
+                    <option name="Rarity 7" value=7>Rarity 7</option>
+                    <!-- <option name="Rarity 8" value=8>Rarity 8</option>
+                    <option name="Rarity 9" value=9>Rarity 9</option>
+                    <option name="Rarity 10" value=10>Rarity 10</option>
+                    <option name="Rarity 11" value=11>Rarity 11</option> -->
+                </select>
+            </div>
+        </section>
+        <section class="filter">
+            <input type="checkbox" id="type-filter" onchange="filterToggle('t',this)">
+            <h3>Type</h3>
+            <div>
+                <input type="radio" id="blade" name="type" value="blade" onclick="filterArray()" checked disabled>
+                <label for="blade">Blademaster</label>
+            
+                <input type="radio" id="gun" name="type" value="gun" onclick="filterArray()" disabled>
+                <label for="gun">Gunner</label>
+            </div>
+        </section>
+        <section class="filter">
+            <input type="checkbox" id="gender-filter" onchange="filterToggle('g',this)">
+            <h3>Gender</h3>
+            <div>
+                <input type="radio" id="male" name="gender" value="male" onclick="filterArray()" checked disabled>
+                <label for="male">Male</label>
+            
+                <input type="radio" id="female" name="gender" value="female" onclick="filterArray()" disabled>
+                <label for="female">Female</label>
+            </div>
+        </section>
+        <section class="filter">
+            <input type="checkbox" id="slots-filter" onchange="filterToggle('sl',this)">
+            <h3>Slots</h3>
+            <div>
+                <input type="radio" id="zero-slot" name="slots" value="zero-slot" onclick="filterArray()" checked disabled>
+                <label for="zero-slot">0</label>
+            
+                <input type="radio" id="one-slot" name="slots" value="one-slot" onclick="filterArray()" disabled>
+                <label for="one-slot">1</label>
+            
+                <input type="radio" id="two-slot" name="slots" value="two-slot" onclick="filterArray()" disabled>
+                <label for="two-slot">2</label>
+            
+                <input type="radio" id="three-slot" name="slots" value="three-slot" onclick="filterArray()" disabled>
+                <label for="three-slot">3</label>
+            </div>
+        </section>
+        <section class="filter">
+            <input type="checkbox" id="skills-filter" onchange="filterToggle('sk',this)">
+            <h3>Skill</h3>
+            <div>
+                <label for="skill-select">Select:</label>
+                <select name="skill-select" id="skill-select" disabled onchange="filterArray()"></select>
+            </div>
+        </section>
+    </section>
+
+    <main>
+        <menu id="armor-select-box" class="box">
+            <h2>Select Armor</h3>
+            <section class="armor-select">
+                <h3>Head:</h3>
+                <select name="select-head" id="select-head"></select>
+                <button id="select-head-button" onclick="setArmor(1)">Select</button>
+            </section>
+            <p class="selected" id="s-head">N/A</p>
+            <section class="armor-select">
+                <h3>Chest:</h3>
+                <select name="select-chest" id="select-chest"></select>
+                <button id="select-chest-button" onclick="setArmor(2)">Select</button>
+            </section>
+            <p class="selected" id="s-chest">N/A</p>
+            <section class="armor-select">
+                <h3>Arms:</h3>
+                <select name="select-arms" id="select-arms"></select>
+                <button id="select-arms-button" onclick="setArmor(3)">Select</button>
+            </section>
+            <p class="selected" id="s-arms">N/A</p>
+            <section class="armor-select">
+                <h3>Waist:</h3>
+                <select name="select-waist" id="select-waist"></select>
+                <button id="select-waist-button" onclick="setArmor(4)">Select</button>
+            </section>
+            <p class="selected" id="s-waist">N/A</p>
+            <section class="armor-select">
+                <h3>Legs:</h3>
+                <select name="select-legs" id="select-legs"></select>
+                <button id="select-legs-button" onclick="setArmor(5)">Select</button>
+            </section>
+            <p class="selected" id="s-legs">N/A</p>
+            <h3 id="stat-total">Total:</h3>
+        </menu>
+
+        <table id="stat-box" class="box">
+            <thead>
+                <tr style="background-color: #999;">
+                    <th>Def. Min</th>
+                    <th>Def. Max</th>
+                    <th>F. Res</th>
+                    <th>W. Res</th>
+                    <th>T. Res</th>
+                    <th>I. Res</th>
+                    <th>D. Res</th>
+                    <th>Slots</th>
+                    <th>Decos</th>
+                </tr>
+            </thead>
+            <tbody id="stat-box-body">
+                <tr id="head-row">
+                    <td>-</td>
+                    <td>-</td>
+                    <td>-</td>
+                    <td>-</td>
+                    <td>-</td>
+                    <td>-</td>
+                    <td>-</td>
+                    <td>-</td>
+                    <td class="deco-col">
+                        <select></select>
+                        <select></select>
+                        <select></select>
+                    </td>
+                </tr>
+                <tr id="chest-row">
+                    <td>-</td>
+                    <td>-</td>
+                    <td>-</td>
+                    <td>-</td>
+                    <td>-</td>
+                    <td>-</td>
+                    <td>-</td>
+                    <td>-</td>
+                    <td class="deco-col">
+                        <select></select>
+                        <select></select>
+                        <select></select>
+                    </td>
+                </tr>
+                <tr id="arms-row">
+                    <td>-</td>
+                    <td>-</td>
+                    <td>-</td>
+                    <td>-</td>
+                    <td>-</td>
+                    <td>-</td>
+                    <td>-</td>
+                    <td>-</td>
+                    <td class="deco-col">
+                        <select></select>
+                        <select></select>
+                        <select></select>
+                    </td>
+                </tr>
+                <tr id="waist-row">
+                    <td>-</td>
+                    <td>-</td>
+                    <td>-</td>
+                    <td>-</td>
+                    <td>-</td>
+                    <td>-</td>
+                    <td>-</td>
+                    <td>-</td>
+                    <td class="deco-col">
+                        <select></select>
+                        <select></select>
+                        <select></select>
+                    </td>
+                </tr>
+                <tr id="legs-row">
+                    <td>-</td>
+                    <td>-</td>
+                    <td>-</td>
+                    <td>-</td>
+                    <td>-</td>
+                    <td>-</td>
+                    <td>-</td>
+                    <td>-</td>
+                    <td class="deco-col">
+                        <select></select>
+                        <select></select>
+                        <select></select>
+                    </td>
+                </tr>
+            </tbody>
+            <tfoot>
+                <tr id="total-row" class="table-end">
+                    <td>-</td>
+                    <td>-</td>
+                    <td>-</td>
+                    <td>-</td>
+                    <td>-</td>
+                    <td>-</td>
+                    <td>-</td>
+                    <td>-</td>
+                    <td></td>
+                </tr>
+            </tfoot>
+        </table>
+    </main>
+
+    <section>
+        <table id="skill-box" class="box">
+            <thead>
+                <tr>
+                    <th class="table-end">Skill</th>
+                    <th>Head</th>
+                    <th>Chest</th>
+                    <th>Arms</th>
+                    <th>Waist</th>
+                    <th>Legs</th>
+                    <th class="table-end">Total</th>
+                    <th class="table-end">Active</th>
+                </tr>
+            </thead>
+            <tbody id="skill-box-body"></tbody>
+        </table>
+    </section>
+
+    <footer></footer>
+</body>
+</html>
