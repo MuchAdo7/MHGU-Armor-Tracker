@@ -1,531 +1,531 @@
-0,Poison
-1,Negate Poison|10|Weakens the effects of Deadly Poison and completely prevents lesser Poisons.
-2,Double Poison|-10|Doubles the damage received from Poison.
-0,Paralysis
-1,Negate Paralysis|10|Prevents Paralysis.
-2,Double Paralysis|-10|Doubles the duration of Paralysis.
-0,Sleep
-1,Negate Sleep|10|Prevents Sleep.
-2,Double Sleep|-10|Doubles the duration of Sleep.
-0,Stun
-1,Negate Stun|15|Prevents Stun.
-1,Halve Stun|10|Reduces the likelihood of being Stunned by 50%.
-2,Double Stun|-10|Makes it harder to recover from being Stunned.
-0,Hearing
-1,HG Earplugs|15|Negates the effects of all large monsters' roars.
-1,Earplugs|10|Negates the effects of some large monsters' roars.
-0,Wind Res
-1,Windproof (Hi)|15|Negates Wind Pressure from almost all monsters.
-1,Windproof (Lo)|10|Lessens almost all Wind Pressure.
-0,Tremor Res
-1,Tremor Res|10|Prevents staggering from tremors created by large monsters.
-0,Bind Res
-1,Negate Bind|10|Negates the effects of Bind statuses such as Snowman and bubbles that impede movement.
-0,Heat Res
-1,Heat Cancel|10|Negates the damage incurred from heat and lava.
-2,Heat Surge|-10|Increases the amount of Health lost due to heat.
-0,Cold Res
-1,Cold Cancel|10|Negates all cold.
-2,Cold Surge|-10|Increases the speed at which your maximum Stamina depletes from cold.
-0,ColdBlooded
-1,Polar Hunter|10|Powers you up in the cold. If you drink a Cool Drink...
-0,HotBlooded
-1,Tropic Hunter|10|Powers you up in the heat. If you drink a Hot Drink...
-0,Anti-Theft
-1,Anti-Theft|10|Prevents item theft.
-0,Def Lock
-1,Iron Skin|10|Negates the effects of Defense Down.
-0,Frenzy Res
-1,Antivirus|10|Makes it harder to become Frenzied and enhances recovery.
-0,Biology
-1,Bio Master|15|Increases Dung Bomb efficacy, prevents Stench and Blastblight, and delays Virus onset.
-1,Bio Researcher|10|Increases Dung Bomb efficacy, and prevents Stench and Blastblight.
-0,Bleeding
-1,Negate Bleeding|10|Prevents Bleeding.
-2,Double Bleeding|-10|Doubles the damage received from Bleeding.
-0,Attack
-1,Attack Up (L)|20|Greatly increases Attack.
-1,Attack Up (M)|15|Increases Attack.
-1,Attack Up (S)|10|Slightly increases Attack.
-2,Attack Down (S)|-10|Slightly decreases Attack.
-2,Attack Down (M)|-15|Decreases Attack.
-2,Attack Down (L)|-20|Greatly decreases Attack.
-0,Defense
-1,Defense Up (L)|20|Greatly increases Defense.
-1,Defense Up (M)|15|Increases Defense.
-1,Defense Up (S)|10|Slightly increases Defense.
-2,Defense Down (S)|-10|Slightly decreases Defense.
-2,Defense Down (M)|-15|Decreases Defense.
-2,Defense Down (L)|-20|Greatly decreases Defense.
-0,Health
-1,Health +50|15|Increases maximum Health by 50.
-1,Health +20|10|Increases maximum Health by 20.
-2,Health -10|-10|Decreases maximum Health by 10.
-2,Health -30|-15|Decreases maximum Health by 30.
-0,Fire Res
-1,Fire Res +20|15|Increases Fire Resistance by 20.
-1,Fire Res +15|10|Increases Fire Resistance by 15.
-2,Fire Res -20|-10|Decreases Fire Resistance by 20.
-0,Water Res
-1,Water Res +20|15|Increases Water Resistance by 20.
-1,Water Res +15|10|Increases Water Resistance by 15.
-2,Water Res -20|-10|Decreases Water Resistance by 20.
-0,Thunder Res
-1,Thunder Res +20|15|Increases Thunder Resistance by 20.
-1,Thunder Res +15|10|Increases Thunder Resistance by 15.
-2,Thunder Res -20|-10|Decreases Thunder Resistance by 20.
-0,Ice Res
-1,Ice Res +20|15|Increases Ice Resistance by 20.
-1,Ice Res +15|10|Increases Ice Resistance by 15.
-2,Ice Res -20|-10|Decreases Ice Resistance by 20.
-0,Dragon Res
-1,Dragon Res +20|15|Increases Dragon Resistance by 20.
-1,Dragon Res +15|10|Increases Dragon Resistance by 15.
-2,Dragon Res -20|-10|Decreases Dragon Resistance by 20.
-0,Blight Res
-1,Blightproof|10|Negates all elemental blights (Fire, Water, Thunder, Ice, and Dragon).
-0,Fire Atk
-1,Fire Atk +2|15|Greatly increases the power of Fire attacks and Flaming shots (Flaming S).
-1,Fire Atk +1|10|Increases the power of Fire attacks and Flaming shots (Flaming S).
-2,Fire Atk Down|-10|Decreases the power of Fire attacks and Flaming shots (Flaming S).
-0,Water Atk
-1,Water Atk +2|15|Greatly increases the power of Water attacks and Water shots (Water S).
-1,Water Atk +1|10|Increases the power of Water attacks and Water shots (Water S).
-2,Water Atk Down|-10|Decreases the power of Water attacks and Water shots (Water S).
-0,Thunder Atk
-1,Thunder Atk +2|15|Greatly increases the power of Thunder attacks and Thunder shots (Thunder S).
-1,Thunder Atk +1|10|Increases the power of Thunder attacks and Thunder shots (Thunder S).
-2,Thunder Atk Down|-10|Decreases the power of Thunder attacks and Thunder shots (Thunder S).
-0,Ice Atk
-1,Ice Atk +2|15|Greatly increases the power of Ice attacks and Freeze shots (Freeze S).
-1,Ice Atk +1|10|Increases the power of Ice attacks and Freeze shots (Freeze S).
-2,Ice Atk Down|-10|Decreases the power of Ice attacks and Freeze shots (Freeze S).
-0,Dragon Atk
-1,Dragon Atk +2|15|Greatly increases the power of Dragon attacks and Dragon shots (Dragon S).
-1,Dragon Atk +1|10|Increases the power of Dragon attacks and Dragon shots (Dragon S).
-2,Dragon Atk Down|-10|Decreases the power of Dragon attacks and Dragon shots (Dragon S).
-0,Elemental
-1,Element Atk Up|10|Increases the power of elemental attacks.
-2,Element Atk Down|-10|Decreases the power of elemental attacks.
-0,Status
-1,Status Atk +2|15|Increases the potency of abnormal status attacks.
-1,Status Atk +1|10|Slightly increases the potency of abnormal status attacks.
-2,Status Atk Down|-10|Decreases the potency of abnormal status attacks.
-0,Sharpener
-1,Speed Sharpening|10|Speeds up weapon sharpening.
-2,Slow Sharpening|-10|Slows down weapon sharpening.
-0,Handicraft
-1,Sharpness +2|15|Increases the length of your weapon's Sharpness Gauge.
-1,Sharpness +1|10|Slightly increases the length of your weapon's Sharpness Gauge.
-0,Sharpness
-1,Razor Sharp|10|Halves the rate at which your weapon loses Sharpness.
-2,Blunt Edge|-10|Doubles the rate at which your weapon loses Sharpness.
-0,Fencing
-1,Mind's Eye|10|Prevents your attacks from being deflected.
-2,Blind Eye|-10|Causes your attacks to be deflected more easily.
-0,Grinder
-1,Heavy Polish|10|Use a whetstone to polish a weapon and briefly increase its strength.
-0,Blunt
-1,Bludgeoner|10|Increases Attack based on how low the Sharpness of your weapon is.
-0,Crit Draw
-1,Critical Draw|10|Increases Affinity for all draw attacks by 100%.
-0,Punish Draw
-1,Punishing Draw|10|Can Stun monsters with draw attacks from cutting weapons, and slightly increases Attack.
-0,Sheathing
-1,Quick Sheath|10|Increases weapon-sheathing speed.
-0,Sheathe Sharpen
-1,Challenge Sheath|10|Sheathing when a monster is enraged gives a chance to sharpen your weapon.
-0,Bladescale
-1,Bladescale Hone|10|Dodging while weapon is drawn will have various special effects. Improves C.Range Coating for bows.
-0,Reload Spd
-1,Reload Speed +3|20|Greatly speeds up Bowgun reloading, and auto-loads Bow coatings.
-1,Reload Speed +2|15|Speeds up Bowgun reloading, and auto-loads Bow coatings.
-1,Reload Speed +1|10|Slightly speeds up Bowgun reloading, and speeds up Bow-coating loading.
-2,Reload Speed -1|-10|Slightly slows down Bowgun reloading and Bow-coating loading.
-2,Reload Speed -2|-15|Slows down Bowgun reloading and Bow-coating loading.
-2,Reload Speed -3|-20|Greatly slows down Bowgun reloading and Bow-coating loading.
-0,Recoil
-1,Recoil Down +3|20|Greatly reduces Bowgun recoil.
-1,Recoil Down +2|15|Reduces Bowgun recoil.
-1,Recoil Down +1|10|Slightly reduces Bowgun recoil.
-2,Recoil Down -1|-10|Slightly increases Bowgun recoil.
-2,Recoil Down -2|-15|Increases Bowgun recoil.
-2,Recoil Down -3|-20|Greatly increases Bowgun recoil.
-0,Precision
-1,Steadiness +2|15|Greatly decreases Deviation when firing.
-1,Steadiness +1|10|Decreases Deviation when firing.
-2,Steadiness -1|-10|Increases Deviation when firing.
-2,Steadiness -2|-15|Greatly increases Deviation when firing.
-0,Normal Up
-1,Normal/Rapid Up|10|Increases the power of Normal shots (Normal S) and Rapid-type arrows.
-0,Pierce Up
-1,Pierce/Pierce Up|10|Increases the power of Pierce shots (Pierce S) and Pierce-type arrows.
-0,Pellet Up
-1,Pellet/Spread Up|10|Increases the power of Pellet shots (Pellet S) and Spread-type arrows.
-0,Heavy Up
-1,Heavy/Heavy Up|10|Increases the power of Heavy shots (Heavy S) and Heavy arrows.
-0,Normal S+
-1,Use Any Normal S|10|Allows all levels of Normal shots (Normal S) to be loaded.
-0,Pierce S+
-1,Use Any Pierce S|15|Allows all levels of Pierce shots (Pierce S) to be loaded.
-1,Use Lv1 Pierce S|10|Allows Lv1 Pierce shots (Pierce S) to be loaded.
-0,Pellet S+
-1,Use Any Pellet S|15|Allows all levels of Pellet shots (Pellet S) to be loaded.
-1,Use Lv1 Pellet S|10|Allows Lv1 Pellet shots (Pellet S) to be loaded.
-0,Crag S+
-1,Use Any Crag S|15|Allows all levels of Crag shots (Crag S) to be loaded.
-1,Use Lv1 Crag S|10|Allows Lv1 Crag shots (Crag S) to be loaded.
-0,Clust S+
-1,Use Any Clust S|15|Allows all levels of Cluster shots (Clust S) to be loaded.
-1,Use Lv1 Clust S|10|Allows Lv1 Cluster shots (Clust S) to be loaded.
-0,Poison C+
-1,Use Poison Coat|10|Allows Poison coatings to be set when equipped with a Bow.
-0,Para C+
-1,Use Para Coat|10|Allows Paralysis coatings to be set when equipped with a Bow.
-0,Sleep C+
-1,Use Sleep Coat|10|Allows Sleep coatings to be set when equipped with a Bow.
-0,Power C+
-1,Power Phial (All)|15|Allows Power coatings of all levels to be set when wielding a Bow.
-1,Power Phial (Lv1)|10|Allows Lv1 Power coatings to be set when wielding a Bow.
-0,Elem C+
-1,Element Phial (All)|15|Allows Elemental coatings of all levels to be set when wielding a Bow.
-1,Element Phial (Lv1)|10|Allows Elem Coating Lv1 to be set when wielding a Bow.
-0,C.Range C+
-1,Use C.Range Coat|10|Allows Close-range coatings to be set when equipped with a Bow.
-0,Exhaust C+
-1,Use Exhaust Coat|10|Allows Exhaust coatings to be set when equipped with a Bow.
-0,Blast C+
-1,Use Blast Coat|10|Allows Blast coatings to be set when equipped with a Bow.
-0,Rapid Fire
-1,Bonus Shot|10|Allows one extra shot to be fired while Rapid Firing.
-0,Dead Eye
-1,Shot Booster|10|Prolongs the time window certain ammo and arrows can hit at maximum power.
-0,Loading
-1,Load Up|10|Increases Bowgun and Gunlance ammo, Bow charge levels, and Charge Blade energy.
-0,Haphazard
-1,TrueShot Up|10|Increases the power of Bowgun Internal Ammo, and the Bow's Arc Shot and Power Shot.
-0,Ammo Saver
-1,Ammo Saver|10|Occasionally returns ammo or phials to inventory when firing.
-0,Expert
-1,Critical Eye +3|20|Increases Affinity by 30%.
-1,Critical Eye +2|15|Increases Affinity by 20%.
-1,Critical Eye +1|10|Increases Affinity by 10%.
-2,Critical Eye -1|-10|Decreases Affinity by 5%.
-2,Critical Eye -2|-15|Decreases Affinity by 10%.
-2,Critical Eye -3|-20|Decreases Affinity by 15%.
-0,Tenderizer
-1,Weakness Exploit|10|Increases Affinity when striking body parts your attacks are highly effective against.
-0,Chain Crit
-1,Repeat Offender|10|Increases Affinity following repeated attacks.
-0,Crit Status
-1,Status Crit|10|Increases abnormal status attack potency (Paralysis, Poison, Sleep) of your critical hits.
-0,Crit Element
-1,Elemental Crit|10|Increases elemental damage (Fire, Water, Thunder, Ice, Dragon) of your critical hits.
-0,Critical Up
-1,Critical Boost|10|Increases the damage of critical hits.
-0,Negative Crit
-1,Bitter Affinity|10|Negative Affinity attacks have a chance to be strong Affinity attacks.
-0,FastCharge
-1,Focus|10|Speeds L.Sword/C.Blade/D.Blades/ S.Axe gauges, L.Bowgun Arts, and G.Sword/Hammer/Bow charge attacks.
-2,Distraction|-10|Slows L.Sword/D.Blades/S.Axe/C.Blade gauges, L.Bowgun Hunter Arts, and G.Sword/Hammer/Bow charge attacks.
-0,Stamina
-1,Marathon Runner|10|Slows down Stamina depletion for actions which continuously drain Stamina (such as dashing).
-2,Short Sprinter|-10|Speeds up Stamina depletion for actions which continuously drain Stamina (such as dashing).
-0,Constitution
-1,Constitution +2|15|Greatly slows down Stamina depletion when evading, blocking, etc.
-1,Constitution +1|10|Slows down Stamina depletion when evading, blocking, etc.
-2,Constitution -1|-10|Speeds up Stamina depletion when evading, blocking, etc.
-2,Constitution -2|-15|Greatly speeds up Stamina depletion when evading, blocking, etc.
-0,Stam Recov
-1,Stam Recov Up|10|Increases Stamina recovery speed.
-2,Stam Recov Down|-10|Decreases Stamina recovery speed.
-0,Distance Runner
-1,Endurance Runner|10|Stops Stamina depletion below a certain point while dashing, allowing for a longer dash.
-0,Evasion
-1,Evasion +2|15|Extends the invulnerability period when evading.
-1,Evasion +1|10|Slightly extends the invulnerability period when evading.
-2,Evasion Down|-10|Reduces the invulnerability period when evading.
-0,Evade Dist
-1,Evade Extender|10|Increases evade distance.
-0,Bubble
-1,Bubbly Dance|10|Evading covers you in bubbles, improving your ability to dodge enemy attacks.
-0,Guard
-1,Guard +2|15|Greatly increases the likelihood of standing your ground when blocking an attack.
-1,Guard +1|10|Increases the likelihood of standing your ground when blocking an attack.
-2,Guard -1|-10|Decreases the likelihood of standing your ground when blocking an attack.
-0,Guard Up
-1,Guard Up|10|Causes previously unblockable attacks to become blockable.
-0,KO
-1,Knockout King|10|Makes it easier to stun monsters.
-0,Stam Drain
-1,Stamina Thief|10|Increases certain attacks' ability to Exhaust monsters.
-0,Maestro
-1,Horn Maestro|10|Decreases the likelihood of Horn/Flute items breaking, and increases the effect time of Hunting Horn melodies.
-0,Artillery
-1,Artillery Expert|15|Boosts Ballistae, Crag shots, Impact Phials, Shells, etc. Makes the Heat Gauge more manageable.
-1,Artillery Novice|10|Slightly boosts Ballistae, Crag shots, Impact Phials, Shells, etc. Makes the Heat Gauge more manageable.
-0,Destroyer
-1,Partbreaker|10|Makes it easier to break or sever parts of monsters.
-0,Bomb Boost
-1,Bombardier|10|Increases bomb damage, and raises the Combination success rate for all bombs to 100%.
-0,Gloves Off
-1,Latent Power +2|15|Greatly empowers you for a limited time when certain conditions are met.
-1,Latent Power +1|10|Empowers you for a limited time when certain conditions are met.
-0,Spirit
-1,Challenger +2|15|Greatly increases Attack and Affinity when a large monster in the same area becomes angry.
-1,Challenger +1|10|Increases Attack and Affinity when a large monster in the same area becomes angry.
-0,Unscathed
-1,Peak Performance|10|Increases Attack when your Health Gauge is full.
-0,Chance
-1,Trump Card|10|Increases Hunter Art power during fights with large monsters when the chance arises.
-0,Dragon Spirit
-1,Dragonheart|10|When Health falls below 2/3, you'll get Dragonblight but elemental resistance and Attack increases.
-0,Potential
-1,Adrenaline +2|15|Greatly increases Attack and Defense when Health is below 40% of the maximum amount.
-1,Adrenaline +1|10|Greatly increases Defense when Health is below 40% of the maximum amount.
-2,Worrywart|-10|Decreases Defense boost and Attack when Health is below 40% of maximum.
-0,Survivor
-1,Fortify|10|Increases your Attack and Defense every time you fall in battle.
-0,Furor
-1,Resentment|10|Increases Attack when your Health Gauge is in the red.
-0,Crisis
-1,Resuscitate|10|Increases Attack when you are suffering from abnormal status.
-0,Guts
-1,Guts|10|Prevents fainting a single time if struck with a lethal blow when a certain amount of Health remains.
-0,Sense
-1,Sneak|10|Decreases the likelihood of being targeted by monsters.
-2,Taunt|-10|Increases the likelihood of being targeted by monsters.
-0,Team Player
-1,Palico Rally|10|Increases the Attack and Defense of Palicoes.
-0,TeamLeader
-1,Palico Cheer|10|Allows "Fist Pump" gesture to call back fainted/recovering Palicoes. Cannot be used repeatedly.
-0,Mounting
-1,Mounting Master|10|Makes it easier to mount and successfully topple a monster.
-2,Saddle Sore|-10|Makes it harder to mount and successfully topple a monster.
-0,Vault
-1,Airborne|10|Increases the damage caused by Jumping Attacks.
-0,Insight
-1,Composed|10|Makes it easier to fill the Arts Gauge, Valor Gauge, and Alchemy Gauge.
-0,Endurance
-1,Chance Seizer|10|Fills the Arts Gauge, Valor Gauge and Alchemy Gauge when damage is received.
-0,Prolong SP
-1,Longer SP|10|Extends the effect time of the SP State triggered by SP Hunter Arts.
-0,Psychic
-1,Autotracker|15|Large monsters always display on the Map, as if they were marked.
-1,Detect|10|Increases the information displayed on the Map when large monsters are marked.
-0,Perception
-1,Capture Guru|10|Grants knowledge of when a large monster can be captured.
-0,Ranger
-1,Outdoorsman|10|Always shows the Map, even if you don't have one. Easier to fish and BBQ meat.
-0,Transporter
-1,Pro Transporter|10|Increases your speed while transporting items and decreases the likelihood of dropping them.
-0,Protection
-1,Divine Blessing|10|Sometimes decreases damage taken.
-2,Demonic Blessing|-10|Sometimes increases damage taken.
-0,Hero Shield
-1,Hero's Talisman|10|Negates the damage from minor enemy attacks.
-0,Rec Level
-1,Recovery Up|10|Increases the amount recovered when recovering Health.
-2,Recovery Down|-10|Decreases the amount recovered when recovering Health.
-0,Rec Speed
-1,Recovery Spd +2|15|Greatly speeds recovery from temporary damage (the red portion of the Health Gauge).
-1,Recovery Spd +1|10|Speeds recovery from temporary damage (the red portion of the Health Gauge).
-2,Recovery Spd -1|-10|Slows recovery from temporary damage (the red portion of the Health Gauge).
-2,Recovery Spd -2|-15|Greatly slows recovery from temporary damage (the red portion of the Health Gauge).
-0,Lasting Pwr
-1,Item Use Up|10|Increases the effect time of certain items.
-2,Item Use Down|-10|Decreases the effect time of certain items.
-0,Wide-Range
-1,Wide-Range +2|15|Transfers the effects of certain items to companions in the same area.
-1,Wide-Range +1|10|Transfers a portion of the effects of certain items to companions in the same area.
-0,Hunger
-1,Negate Hunger|15|Negates maximum Stamina depletion over time.
-1,Halve Hunger|10|Halves the speed of maximum Stamina depletion over time.
-2,Raise Hunger|-10|Speeds maximum Stamina depletion over time.
-2,Double Hunger|-15|Greatly speeds up maximum Stamina depletion over time.
-0,Gluttony
-1,Scavenger|15|Gives any item you eat or drink the potential to also raise your maximum Stamina.
-1,Gourmand|10|Increases the efficacy of meat that raises maximum Stamina.
-0,Eating
-1,Speed Eating +2|15|Increases meat-eating and item-consuming speed.
-1,Speed Eating +1|10|Increases meat-eating speed.
-2,Slow Eater|-10|Decreases meat-eating speed.
-0,Light Eater
-1,Rationer|10|Sometimes allows you to reuse items after you eat and drink them.
-0,Carnivore
-1,Meat Lover|10|Raw Meat becomes edible. Rare and Well-done Steaks temporarily grant unlimited Stamina.
-0,Mycology
-1,Mushromancer|10|Allows the consumption of mushrooms which grant certain benefits as a result.
-0,Botany
-1,Pro Herbology|15|Increases the amount of Health recovered from eating Herbs even more than the Herbology skill.
-1,Herbology|10|Increases the amount of Health recovered from eating Herbs.
-0,Combo Rate
-1,Combination +45%|15|Increases your Combination success rate by 45%.
-1,Combination +20%|10|Increases your Combination success rate by 20%.
-2,Combination -10%|-10|Decreases your Combination success rate by 10%.
-2,Combination -20%|-15|Decreases your Combination success rate by 20%.
-0,Combo Plus
-1,Combination Pro|10|Guarantees maximum results with Combinations that can produce more than one item at a time.
-0,Speed Setup
-1,Trap Master|10|Guarantees trap Combinations will succeed, and speeds up trap- and bomb-setting time.
-0,Gathering
-1,Gathering +2|15|Often raises the number of times items can be gathered at Gathering Points.
-1,Gathering +1|10|Sometimes raises the number of times items can be gathered at Gathering Points.
-2,Gathering -1|-10|Sometimes lowers the number of times items can be gathered at Gathering Points.
-0,Honey
-1,Honey Hunter|10|Allows you to gather two Honeys or Royal Honeys at once.
-0,Charmer
-1,Charm Chaser|15|Allows you to mine two Charms at once... Maybe.
-1,Charm Collector|10|Allows you to mine two Charms at once... Maaaybe.
-0,Whim
-1,Divine Whim|15|Greatly decreases the likelihood of Pickaxes, Bug Nets, Boomerangs, Flutes, and Horns breaking.
-1,Spirit's Whim|10|Decreases the likelihood of Pickaxes, Bug Nets, Boomerangs, Flutes, and Horns breaking.
-2,Spectre's Whim|-10|Increases the likelihood of Pickaxes, Bug Nets, Boomerang, Flutes, and Horns breaking.
-2,Devil's Whim|-15|Greatly increases the likelihood of Pickaxes, Bug Nets, Boomerangs, Flutes, and Horns breaking.
-0,Fate
-1,Miraculous Luck|20|Very often increases the number of Reward Items received at the end of a Quest.
-1,Great Luck|15|Often increases the number of Reward Items received at the end of a Quest.
-1,Good Luck|10|Sometimes increases the number of Reward Items received at the end of a Quest.
-2,Bad Luck|-10|Sometimes decreases the number of Reward Items received at the end of a Quest.
-2,Horrible Luck|-15|Often decreases the number of Reward Items received at the end of a Quest.
-0,Carving
-1,Carving Celebrity|15|Increases the number of carving chances by one and prevents knockbacks while carving.
-1,Carving Pro|10|Prevents knockbacks from attacks while carving.
-0,Capturer
-1,Capture Master|15|Often increases the number of Reward Items received for captures.
-1,Capture Expert|10|Sometimes increases the number of Reward Items received for captures.
-0,Bherna
-1,Soul of Bherna|10|Combines the effects of "Fire Res +15" and "Halve Hunger."
-0,Kokoto
-1,Soul of Kokoto|10|Combines the effects of "Spirit's Whim" and "Thunder Res +15."
-0,Pokke
-1,Soul of Pokke|10|Combines the effects of "Ice Res +15" and "Gourmand."
-0,Yukumo
-1,Soul of Yukumo|10|Combines the effects of "Honey Hunter" and "Water Res +15."
-0,Soaratorium
-1,Soaratorium Soul|10|Combines the effects of "Bio Researcher" and "Dragon Res +15".
-0,Flying Pub
-1,Flying Pub Soul|10|Combines the effects of "Knockout King" and "Horn Maestro".
-0,Redhelm
-1,Redhelm Soul|10|Combines the effects of "Focus" and "Resentment."
-0,Snowbaron
-1,Snowbaron Soul|10|Combines the effects of "Evade Extender" and "Stam Recov Up."
-0,Stonefist
-1,Stonefist Soul|10|Combines the effects of "Razor Sharp," "Recoil Down +2," and "Divine Blessing."
-0,Drilltusk
-1,Drilltusk Soul|10|Combines the effects of "Adrenaline +2" and "Scavenger."
-0,Dreadqueen
-1,Dreadqueen Soul|10|Combines the effects of "Status Atk +2" and "Wide-Range +2."
-0,C.beard
-1,Crystalbeard Soul|10|Combines the effects of "Charm Chaser" and "Negate Hunger."
-0,Silverwind
-1,Silverwind Soul|10|Combines the effects of "Evasion +2" and "Critical Eye +3."
-0,Deadeye
-1,Deadeye Soul|10|Combines the effects of "Negate Stun" and "Challenger +2."
-0,Dreadking
-1,Dreadking Soul|10|Combines the effects of "Attack Up (L)" and "Windproof (Hi)."
-0,Thunderlord
-1,Thunderlord Soul|10|Combines the effects of "Latent Power +2" and "Constitution +2."
-0,Grimclaw
-1,Grimclaw Soul|10|Combines the effects of "HG Earplugs" and "Speed Eating +2."
-0,Hellblade
-1,Hellblade Soul|10|Combines the effects of "Sharpness +2," "Shot Booster," and "Speed Sharpening."
-0,Nightcloak
-1,Nightcloak Soul|10|Combines the effects of "HG Earplugs," "Reload Speed +3," and "Steady Hand."
-0,Rustrazor
-1,Rustrazor Soul|10|Combines the effects of "Guard +2" and "Quick Sheath."
-0,Soulseer
-1,Soulseer Soul|10|Combines the effects of "Critical Eye +3" and "Challenger +1."
-0,Boltreaver
-1,Boltreaver Soul|10|Combines the effects of "Critical Boost," "Bonus Shot," and "Sharpness +1."
-0,Elderfrost
-1,Elderfrost Soul|10|Combines the effects of "Marathon Runner," "Bludgeoner," and "Normal/Rapid Up."
-0,Bloodbath
-1,Bloodbath Soul|10|Combines the effects of "Attack Up (L)" and "Evasion +2."
-0,Redhelm X
-1,Redhelm Soul X|10|Combines the effects of "Resentment," "Focus," and "Marathon Runner."
-0,Snowbaron X
-1,Snowbaron Soul X|10|Combines the effects of "Evade Extender," "Mounting Master," and "Stam Recov Up."
-0,Stonefist X
-1,Stonefist Soul X|10|Combines the effects of "Razor Sharp," "Recoil Down +2," "Divine Blessing," and "Constitution +1."
-0,Drilltusk X
-1,Drilltusk Soul X|10|Combines the effects of "Adrenaline +2," "Scavenger," and "Artillery Expert."
-0,Dreadqueen X
-1,D.queen Soul X|10|Combines the effects of "Status Atk +2," "Wide-Range +2," and "Pro Herbology."
-0,Crystalbeard X
-1,C.beard Soul X|10|Combines the effects of "Charm Chaser," "Hero's Talisman," and "Negate Hunger."
-0,Silverwind X
-1,Silverwind Soul X|10|Combines the effects of "Evasion +2," "Critical Eye +3," and "Sneak."
-0,Deadeye X
-1,Deadeye Soul X|10|Combines the effects of "Negate Stun," "Challenger +2," and "Fortify."
-0,Dreadking X
-1,Dreadking Soul X|10|Combines the effects of "Windproof (Hi)," "Attack Up (L)," and "Adrenaline +1."
-0,Thunderlord X
-1,Thunderlord Soul X|10|Combines the effects of "Latent Power +2," "Constitution +2," and "Focus."
-0,Grimclaw X
-1,Grimclaw Soul X|10|Combines the effects of "Speed Eating +2," "HG Earplugs," and "Longer SP."
-0,Hellblade X
-1,Hellblade Soul X|10|Combines the effects of "Sharpness +2," "Bombardier," "Shot Booster," and "Speed Sharpening."
-0,Nightcloak X
-1,Nightcloak Soul X|10|Combines the effects of "HG Earplugs," "Reload Speed +3," "Steady Hand," and "Trap Master."
-0,Rustrazor X
-1,Rustrazor Soul X|10|Combines the effects of "Guard +2," "Quick Sheath," and "Bladescale Hone."
-0,Soulseer X
-1,Soulseer Soul X|10|Combines the effects of "Critical Eye +3" and "Challenger +2."
-0,Boltreaver X
-1,Boltreaver Soul X|10|Combines the effects of "Critical Boost," "Bonus Shot," "Sharpness +1," and "Chance Seizer."
-0,Elderfrost X
-1,Elderfrost Soul X|10|Combines the effects of "Marathon Runner," "Bludgeoner," "Normal/Rapid Up," and "Attack Up (M)."
-0,Bloodbath X
-1,Bloodbath Soul X|10|Combines the effects of "Attack Up (L)," "Evasion +2," and "Composed."
-0,D. Fencing
-1,Pro Dirty Fencer|10|Combines the effects of "Fortify," "Marathon Runner," and "Stamina Thief."
-0,Edge Lore
-1,Steady Hand|10|Combines the effects of "Mind's Eye" and "Razor Sharp."
-0,PowerEater
-1,Alloy Stomach|10|Combines the effects of "Speed Eating +2," "Meat Lover," and "Mushromancer."
-0,Mechanic
-1,Explosive Trapper|10|Combines the effects of "Bombardier" and "Trap Master."
-0,Brawn
-1,Crushing Blow|10|Combines the effects of "Stamina Thief" and "Knockout King."
-0,Prayer
-1,Benediction|10|Combines the effects of "Recovery Up" and "Divine Blessing."
-0,Covert
-1,Clandestine|10|Combines the effects of "Load Up," "Combination +20%," and "Sneak."
-0,Edgemaster
-1,Honed Blade|10|Combines the effects of "Sharpness +1" and "Attack Up (L)."
-0,SteadyHand
-1,Silver Bullet|10|Combines the effects of "Normal/Rapid Up," "Pierce/Pierce Up," and "Pellet/Spread Up."
-0,Status Res
-1,Wellness|10|Combines the effects of "Negate Poison," "Negate Paralysis," "Negate Sleep," and "Negate Stun."
-0,Fury
-1,Wrath Awoken|10|Combines the effects of "Adrenaline +2" and "Guts."
-0,Nimbleness
-1,Acrobat|10|Combines the effects of "Constitution +1" and "Evasion +1."
-0,Readiness
-1,Sheath Control|10|Combines the effects of "Punishing Draw" and "Quick Sheath."
-0,Resilience
-1,Iron Wall|10|Combines the effects of "Defense Up (M)" and "Iron Skin."
-0,Brutality
-1,Ruthlessness|10|Combines the effects of "Critical Eye +2" and "Weakness Exploit."
-0,Stalwart
-1,Shield Bearer|10|Combines the effects of "Guard Up" and "Stam Recov Up."
-0,Prudence
-1,Fleet Feet|10|Combines the effects of "Peak Performance" and "Evade Extender."
-0,Amplify
-1,Elementality|10|Combines the effects of "Element Atk Up" and "Item Use Up."
-0,Hoarding
-1,Pack Rat|10|Combines the effects of "Charm Chaser" and "Gathering +1."
-0,Avarice
-1,Bounty Hunter|10|Combines the effects of "Great Luck" and "Capture Expert."
-0,Anti-Kushala
-1,Hazefur Talisman|10|Combines the effects of "Polar Hunter," "Windproof (Hi)," and "Negate Bind."
-0,Anti-Chameleos
-1,Pyroscale Talisman|10|Combines the effects of "Negate Poison," "Anti-Theft," and "Autotracker."
-0,Anti-Teostra
-1,Steelshell Talisman|10|Combines the effects of "Tropic Hunter," "Fire Res +20," and "Bio Researcher."
-0,Torso Up
-0,Secret Arts
-1,Skill +2|10|Adds a further two Skill Points to all skills with points invested.
-0,Talisman Boost
-1,Double Talisman|10|Doubles the amount of Skill Points gained through talismans.
+0||Poison
+1||Negate Poison|10|Weakens the effects of Deadly Poison and completely prevents lesser Poisons.
+2||Double Poison|-10|Doubles the damage received from Poison.
+0||Paralysis
+1||Negate Paralysis|10|Prevents Paralysis.
+2||Double Paralysis|-10|Doubles the duration of Paralysis.
+0||Sleep
+1||Negate Sleep|10|Prevents Sleep.
+2||Double Sleep|-10|Doubles the duration of Sleep.
+0||Stun
+1||Negate Stun|15|Prevents Stun.
+1||Halve Stun|10|Reduces the likelihood of being Stunned by 50%.
+2||Double Stun|-10|Makes it harder to recover from being Stunned.
+0||Hearing
+1||HG Earplugs|15|Negates the effects of all large monsters' roars.
+1||Earplugs|10|Negates the effects of some large monsters' roars.
+0||Wind Res
+1||Windproof (Hi)|15|Negates Wind Pressure from almost all monsters.
+1||Windproof (Lo)|10|Lessens almost all Wind Pressure.
+0||Tremor Res
+1||Tremor Res|10|Prevents staggering from tremors created by large monsters.
+0||Bind Res
+1||Negate Bind|10|Negates the effects of Bind statuses such as Snowman and bubbles that impede movement.
+0||Heat Res
+1||Heat Cancel|10|Negates the damage incurred from heat and lava.
+2||Heat Surge|-10|Increases the amount of Health lost due to heat.
+0||Cold Res
+1||Cold Cancel|10|Negates all cold.
+2||Cold Surge|-10|Increases the speed at which your maximum Stamina depletes from cold.
+0||ColdBlooded
+1||Polar Hunter|10|Powers you up in the cold. If you drink a Cool Drink...
+0||HotBlooded
+1||Tropic Hunter|10|Powers you up in the heat. If you drink a Hot Drink...
+0||Anti-Theft
+1||Anti-Theft|10|Prevents item theft.
+0||Def Lock
+1||Iron Skin|10|Negates the effects of Defense Down.
+0||Frenzy Res
+1||Antivirus|10|Makes it harder to become Frenzied and enhances recovery.
+0||Biology
+1||Bio Master|15|Increases Dung Bomb efficacy, prevents Stench and Blastblight, and delays Virus onset.
+1||Bio Researcher|10|Increases Dung Bomb efficacy, and prevents Stench and Blastblight.
+0||Bleeding
+1||Negate Bleeding|10|Prevents Bleeding.
+2||Double Bleeding|-10|Doubles the damage received from Bleeding.
+0||Attack
+1||Attack Up (L)|20|Greatly increases Attack.
+1||Attack Up (M)|15|Increases Attack.
+1||Attack Up (S)|10|Slightly increases Attack.
+2||Attack Down (S)|-10|Slightly decreases Attack.
+2||Attack Down (M)|-15|Decreases Attack.
+2||Attack Down (L)|-20|Greatly decreases Attack.
+0||Defense
+1||Defense Up (L)|20|Greatly increases Defense.
+1||Defense Up (M)|15|Increases Defense.
+1||Defense Up (S)|10|Slightly increases Defense.
+2||Defense Down (S)|-10|Slightly decreases Defense.
+2||Defense Down (M)|-15|Decreases Defense.
+2||Defense Down (L)|-20|Greatly decreases Defense.
+0||Health
+1||Health +50|15|Increases maximum Health by 50.
+1||Health +20|10|Increases maximum Health by 20.
+2||Health -10|-10|Decreases maximum Health by 10.
+2||Health -30|-15|Decreases maximum Health by 30.
+0||Fire Res
+1||Fire Res +20|15|Increases Fire Resistance by 20.
+1||Fire Res +15|10|Increases Fire Resistance by 15.
+2||Fire Res -20|-10|Decreases Fire Resistance by 20.
+0||Water Res
+1||Water Res +20|15|Increases Water Resistance by 20.
+1||Water Res +15|10|Increases Water Resistance by 15.
+2||Water Res -20|-10|Decreases Water Resistance by 20.
+0||Thunder Res
+1||Thunder Res +20|15|Increases Thunder Resistance by 20.
+1||Thunder Res +15|10|Increases Thunder Resistance by 15.
+2||Thunder Res -20|-10|Decreases Thunder Resistance by 20.
+0||Ice Res
+1||Ice Res +20|15|Increases Ice Resistance by 20.
+1||Ice Res +15|10|Increases Ice Resistance by 15.
+2||Ice Res -20|-10|Decreases Ice Resistance by 20.
+0||Dragon Res
+1||Dragon Res +20|15|Increases Dragon Resistance by 20.
+1||Dragon Res +15|10|Increases Dragon Resistance by 15.
+2||Dragon Res -20|-10|Decreases Dragon Resistance by 20.
+0||Blight Res
+1||Blightproof|10|Negates all elemental blights (Fire, Water, Thunder, Ice, and Dragon).
+0||Fire Atk
+1||Fire Atk +2|15|Greatly increases the power of Fire attacks and Flaming shots (Flaming S).
+1||Fire Atk +1|10|Increases the power of Fire attacks and Flaming shots (Flaming S).
+2||Fire Atk Down|-10|Decreases the power of Fire attacks and Flaming shots (Flaming S).
+0||Water Atk
+1||Water Atk +2|15|Greatly increases the power of Water attacks and Water shots (Water S).
+1||Water Atk +1|10|Increases the power of Water attacks and Water shots (Water S).
+2||Water Atk Down|-10|Decreases the power of Water attacks and Water shots (Water S).
+0||Thunder Atk
+1||Thunder Atk +2|15|Greatly increases the power of Thunder attacks and Thunder shots (Thunder S).
+1||Thunder Atk +1|10|Increases the power of Thunder attacks and Thunder shots (Thunder S).
+2||Thunder Atk Down|-10|Decreases the power of Thunder attacks and Thunder shots (Thunder S).
+0||Ice Atk
+1||Ice Atk +2|15|Greatly increases the power of Ice attacks and Freeze shots (Freeze S).
+1||Ice Atk +1|10|Increases the power of Ice attacks and Freeze shots (Freeze S).
+2||Ice Atk Down|-10|Decreases the power of Ice attacks and Freeze shots (Freeze S).
+0||Dragon Atk
+1||Dragon Atk +2|15|Greatly increases the power of Dragon attacks and Dragon shots (Dragon S).
+1||Dragon Atk +1|10|Increases the power of Dragon attacks and Dragon shots (Dragon S).
+2||Dragon Atk Down|-10|Decreases the power of Dragon attacks and Dragon shots (Dragon S).
+0||Elemental
+1||Element Atk Up|10|Increases the power of elemental attacks.
+2||Element Atk Down|-10|Decreases the power of elemental attacks.
+0||Status
+1||Status Atk +2|15|Increases the potency of abnormal status attacks.
+1||Status Atk +1|10|Slightly increases the potency of abnormal status attacks.
+2||Status Atk Down|-10|Decreases the potency of abnormal status attacks.
+0||Sharpener
+1||Speed Sharpening|10|Speeds up weapon sharpening.
+2||Slow Sharpening|-10|Slows down weapon sharpening.
+0||Handicraft
+1||Sharpness +2|15|Increases the length of your weapon's Sharpness Gauge.
+1||Sharpness +1|10|Slightly increases the length of your weapon's Sharpness Gauge.
+0||Sharpness
+1||Razor Sharp|10|Halves the rate at which your weapon loses Sharpness.
+2||Blunt Edge|-10|Doubles the rate at which your weapon loses Sharpness.
+0||Fencing
+1||Mind's Eye|10|Prevents your attacks from being deflected.
+2||Blind Eye|-10|Causes your attacks to be deflected more easily.
+0||Grinder
+1||Heavy Polish|10|Use a whetstone to polish a weapon and briefly increase its strength.
+0||Blunt
+1||Bludgeoner|10|Increases Attack based on how low the Sharpness of your weapon is.
+0||Crit Draw
+1||Critical Draw|10|Increases Affinity for all draw attacks by 100%.
+0||Punish Draw
+1||Punishing Draw|10|Can Stun monsters with draw attacks from cutting weapons, and slightly increases Attack.
+0||Sheathing
+1||Quick Sheath|10|Increases weapon-sheathing speed.
+0||Sheathe Sharpen
+1||Challenge Sheath|10|Sheathing when a monster is enraged gives a chance to sharpen your weapon.
+0||Bladescale
+1||Bladescale Hone|10|Dodging while weapon is drawn will have various special effects. Improves C.Range Coating for bows.
+0||Reload Spd
+1||Reload Speed +3|20|Greatly speeds up Bowgun reloading, and auto-loads Bow coatings.
+1||Reload Speed +2|15|Speeds up Bowgun reloading, and auto-loads Bow coatings.
+1||Reload Speed +1|10|Slightly speeds up Bowgun reloading, and speeds up Bow-coating loading.
+2||Reload Speed -1|-10|Slightly slows down Bowgun reloading and Bow-coating loading.
+2||Reload Speed -2|-15|Slows down Bowgun reloading and Bow-coating loading.
+2||Reload Speed -3|-20|Greatly slows down Bowgun reloading and Bow-coating loading.
+0||Recoil
+1||Recoil Down +3|20|Greatly reduces Bowgun recoil.
+1||Recoil Down +2|15|Reduces Bowgun recoil.
+1||Recoil Down +1|10|Slightly reduces Bowgun recoil.
+2||Recoil Down -1|-10|Slightly increases Bowgun recoil.
+2||Recoil Down -2|-15|Increases Bowgun recoil.
+2||Recoil Down -3|-20|Greatly increases Bowgun recoil.
+0||Precision
+1||Steadiness +2|15|Greatly decreases Deviation when firing.
+1||Steadiness +1|10|Decreases Deviation when firing.
+2||Steadiness -1|-10|Increases Deviation when firing.
+2||Steadiness -2|-15|Greatly increases Deviation when firing.
+0||Normal Up
+1||Normal/Rapid Up|10|Increases the power of Normal shots (Normal S) and Rapid-type arrows.
+0||Pierce Up
+1||Pierce/Pierce Up|10|Increases the power of Pierce shots (Pierce S) and Pierce-type arrows.
+0||Pellet Up
+1||Pellet/Spread Up|10|Increases the power of Pellet shots (Pellet S) and Spread-type arrows.
+0||Heavy Up
+1||Heavy/Heavy Up|10|Increases the power of Heavy shots (Heavy S) and Heavy arrows.
+0||Normal S+
+1||Use Any Normal S|10|Allows all levels of Normal shots (Normal S) to be loaded.
+0||Pierce S+
+1||Use Any Pierce S|15|Allows all levels of Pierce shots (Pierce S) to be loaded.
+1||Use Lv1 Pierce S|10|Allows Lv1 Pierce shots (Pierce S) to be loaded.
+0||Pellet S+
+1||Use Any Pellet S|15|Allows all levels of Pellet shots (Pellet S) to be loaded.
+1||Use Lv1 Pellet S|10|Allows Lv1 Pellet shots (Pellet S) to be loaded.
+0||Crag S+
+1||Use Any Crag S|15|Allows all levels of Crag shots (Crag S) to be loaded.
+1||Use Lv1 Crag S|10|Allows Lv1 Crag shots (Crag S) to be loaded.
+0||Clust S+
+1||Use Any Clust S|15|Allows all levels of Cluster shots (Clust S) to be loaded.
+1||Use Lv1 Clust S|10|Allows Lv1 Cluster shots (Clust S) to be loaded.
+0||Poison C+
+1||Use Poison Coat|10|Allows Poison coatings to be set when equipped with a Bow.
+0||Para C+
+1||Use Para Coat|10|Allows Paralysis coatings to be set when equipped with a Bow.
+0||Sleep C+
+1||Use Sleep Coat|10|Allows Sleep coatings to be set when equipped with a Bow.
+0||Power C+
+1||Power Phial (All)|15|Allows Power coatings of all levels to be set when wielding a Bow.
+1||Power Phial (Lv1)|10|Allows Lv1 Power coatings to be set when wielding a Bow.
+0||Elem C+
+1||Element Phial (All)|15|Allows Elemental coatings of all levels to be set when wielding a Bow.
+1||Element Phial (Lv1)|10|Allows Elem Coating Lv1 to be set when wielding a Bow.
+0||C.Range C+
+1||Use C.Range Coat|10|Allows Close-range coatings to be set when equipped with a Bow.
+0||Exhaust C+
+1||Use Exhaust Coat|10|Allows Exhaust coatings to be set when equipped with a Bow.
+0||Blast C+
+1||Use Blast Coat|10|Allows Blast coatings to be set when equipped with a Bow.
+0||Rapid Fire
+1||Bonus Shot|10|Allows one extra shot to be fired while Rapid Firing.
+0||Dead Eye
+1||Shot Booster|10|Prolongs the time window certain ammo and arrows can hit at maximum power.
+0||Loading
+1||Load Up|10|Increases Bowgun and Gunlance ammo, Bow charge levels, and Charge Blade energy.
+0||Haphazard
+1||TrueShot Up|10|Increases the power of Bowgun Internal Ammo, and the Bow's Arc Shot and Power Shot.
+0||Ammo Saver
+1||Ammo Saver|10|Occasionally returns ammo or phials to inventory when firing.
+0||Expert
+1||Critical Eye +3|20|Increases Affinity by 30%.
+1||Critical Eye +2|15|Increases Affinity by 20%.
+1||Critical Eye +1|10|Increases Affinity by 10%.
+2||Critical Eye -1|-10|Decreases Affinity by 5%.
+2||Critical Eye -2|-15|Decreases Affinity by 10%.
+2||Critical Eye -3|-20|Decreases Affinity by 15%.
+0||Tenderizer
+1||Weakness Exploit|10|Increases Affinity when striking body parts your attacks are highly effective against.
+0||Chain Crit
+1||Repeat Offender|10|Increases Affinity following repeated attacks.
+0||Crit Status
+1||Status Crit|10|Increases abnormal status attack potency (Paralysis, Poison, Sleep) of your critical hits.
+0||Crit Element
+1||Elemental Crit|10|Increases elemental damage (Fire, Water, Thunder, Ice, Dragon) of your critical hits.
+0||Critical Up
+1||Critical Boost|10|Increases the damage of critical hits.
+0||Negative Crit
+1||Bitter Affinity|10|Negative Affinity attacks have a chance to be strong Affinity attacks.
+0||FastCharge
+1||Focus|10|Speeds L.Sword/C.Blade/D.Blades/ S.Axe gauges, L.Bowgun Arts, and G.Sword/Hammer/Bow charge attacks.
+2||Distraction|-10|Slows L.Sword/D.Blades/S.Axe/C.Blade gauges, L.Bowgun Hunter Arts, and G.Sword/Hammer/Bow charge attacks.
+0||Stamina
+1||Marathon Runner|10|Slows down Stamina depletion for actions which continuously drain Stamina (such as dashing).
+2||Short Sprinter|-10|Speeds up Stamina depletion for actions which continuously drain Stamina (such as dashing).
+0||Constitution
+1||Constitution +2|15|Greatly slows down Stamina depletion when evading, blocking, etc.
+1||Constitution +1|10|Slows down Stamina depletion when evading, blocking, etc.
+2||Constitution -1|-10|Speeds up Stamina depletion when evading, blocking, etc.
+2||Constitution -2|-15|Greatly speeds up Stamina depletion when evading, blocking, etc.
+0||Stam Recov
+1||Stam Recov Up|10|Increases Stamina recovery speed.
+2||Stam Recov Down|-10|Decreases Stamina recovery speed.
+0||Distance Runner
+1||Endurance Runner|10|Stops Stamina depletion below a certain point while dashing, allowing for a longer dash.
+0||Evasion
+1||Evasion +2|15|Extends the invulnerability period when evading.
+1||Evasion +1|10|Slightly extends the invulnerability period when evading.
+2||Evasion Down|-10|Reduces the invulnerability period when evading.
+0||Evade Dist
+1||Evade Extender|10|Increases evade distance.
+0||Bubble
+1||Bubbly Dance|10|Evading covers you in bubbles, improving your ability to dodge enemy attacks.
+0||Guard
+1||Guard +2|15|Greatly increases the likelihood of standing your ground when blocking an attack.
+1||Guard +1|10|Increases the likelihood of standing your ground when blocking an attack.
+2||Guard -1|-10|Decreases the likelihood of standing your ground when blocking an attack.
+0||Guard Up
+1||Guard Up|10|Causes previously unblockable attacks to become blockable.
+0||KO
+1||Knockout King|10|Makes it easier to stun monsters.
+0||Stam Drain
+1||Stamina Thief|10|Increases certain attacks' ability to Exhaust monsters.
+0||Maestro
+1||Horn Maestro|10|Decreases the likelihood of Horn/Flute items breaking, and increases the effect time of Hunting Horn melodies.
+0||Artillery
+1||Artillery Expert|15|Boosts Ballistae, Crag shots, Impact Phials, Shells, etc. Makes the Heat Gauge more manageable.
+1||Artillery Novice|10|Slightly boosts Ballistae, Crag shots, Impact Phials, Shells, etc. Makes the Heat Gauge more manageable.
+0||Destroyer
+1||Partbreaker|10|Makes it easier to break or sever parts of monsters.
+0||Bomb Boost
+1||Bombardier|10|Increases bomb damage, and raises the Combination success rate for all bombs to 100%.
+0||Gloves Off
+1||Latent Power +2|15|Greatly empowers you for a limited time when certain conditions are met.
+1||Latent Power +1|10|Empowers you for a limited time when certain conditions are met.
+0||Spirit
+1||Challenger +2|15|Greatly increases Attack and Affinity when a large monster in the same area becomes angry.
+1||Challenger +1|10|Increases Attack and Affinity when a large monster in the same area becomes angry.
+0||Unscathed
+1||Peak Performance|10|Increases Attack when your Health Gauge is full.
+0||Chance
+1||Trump Card|10|Increases Hunter Art power during fights with large monsters when the chance arises.
+0||Dragon Spirit
+1||Dragonheart|10|When Health falls below 2/3, you'll get Dragonblight but elemental resistance and Attack increases.
+0||Potential
+1||Adrenaline +2|15|Greatly increases Attack and Defense when Health is below 40% of the maximum amount.
+1||Adrenaline +1|10|Greatly increases Defense when Health is below 40% of the maximum amount.
+2||Worrywart|-10|Decreases Defense boost and Attack when Health is below 40% of maximum.
+0||Survivor
+1||Fortify|10|Increases your Attack and Defense every time you fall in battle.
+0||Furor
+1||Resentment|10|Increases Attack when your Health Gauge is in the red.
+0||Crisis
+1||Resuscitate|10|Increases Attack when you are suffering from abnormal status.
+0||Guts
+1||Guts|10|Prevents fainting a single time if struck with a lethal blow when a certain amount of Health remains.
+0||Sense
+1||Sneak|10|Decreases the likelihood of being targeted by monsters.
+2||Taunt|-10|Increases the likelihood of being targeted by monsters.
+0||Team Player
+1||Palico Rally|10|Increases the Attack and Defense of Palicoes.
+0||TeamLeader
+1||Palico Cheer|10|Allows "Fist Pump" gesture to call back fainted/recovering Palicoes. Cannot be used repeatedly.
+0||Mounting
+1||Mounting Master|10|Makes it easier to mount and successfully topple a monster.
+2||Saddle Sore|-10|Makes it harder to mount and successfully topple a monster.
+0||Vault
+1||Airborne|10|Increases the damage caused by Jumping Attacks.
+0||Insight
+1||Composed|10|Makes it easier to fill the Arts Gauge, Valor Gauge, and Alchemy Gauge.
+0||Endurance
+1||Chance Seizer|10|Fills the Arts Gauge, Valor Gauge and Alchemy Gauge when damage is received.
+0||Prolong SP
+1||Longer SP|10|Extends the effect time of the SP State triggered by SP Hunter Arts.
+0||Psychic
+1||Autotracker|15|Large monsters always display on the Map, as if they were marked.
+1||Detect|10|Increases the information displayed on the Map when large monsters are marked.
+0||Perception
+1||Capture Guru|10|Grants knowledge of when a large monster can be captured.
+0||Ranger
+1||Outdoorsman|10|Always shows the Map, even if you don't have one. Easier to fish and BBQ meat.
+0||Transporter
+1||Pro Transporter|10|Increases your speed while transporting items and decreases the likelihood of dropping them.
+0||Protection
+1||Divine Blessing|10|Sometimes decreases damage taken.
+2||Demonic Blessing|-10|Sometimes increases damage taken.
+0||Hero Shield
+1||Hero's Talisman|10|Negates the damage from minor enemy attacks.
+0||Rec Level
+1||Recovery Up|10|Increases the amount recovered when recovering Health.
+2||Recovery Down|-10|Decreases the amount recovered when recovering Health.
+0||Rec Speed
+1||Recovery Spd +2|15|Greatly speeds recovery from temporary damage (the red portion of the Health Gauge).
+1||Recovery Spd +1|10|Speeds recovery from temporary damage (the red portion of the Health Gauge).
+2||Recovery Spd -1|-10|Slows recovery from temporary damage (the red portion of the Health Gauge).
+2||Recovery Spd -2|-15|Greatly slows recovery from temporary damage (the red portion of the Health Gauge).
+0||Lasting Pwr
+1||Item Use Up|10|Increases the effect time of certain items.
+2||Item Use Down|-10|Decreases the effect time of certain items.
+0||Wide-Range
+1||Wide-Range +2|15|Transfers the effects of certain items to companions in the same area.
+1||Wide-Range +1|10|Transfers a portion of the effects of certain items to companions in the same area.
+0||Hunger
+1||Negate Hunger|15|Negates maximum Stamina depletion over time.
+1||Halve Hunger|10|Halves the speed of maximum Stamina depletion over time.
+2||Raise Hunger|-10|Speeds maximum Stamina depletion over time.
+2||Double Hunger|-15|Greatly speeds up maximum Stamina depletion over time.
+0||Gluttony
+1||Scavenger|15|Gives any item you eat or drink the potential to also raise your maximum Stamina.
+1||Gourmand|10|Increases the efficacy of meat that raises maximum Stamina.
+0||Eating
+1||Speed Eating +2|15|Increases meat-eating and item-consuming speed.
+1||Speed Eating +1|10|Increases meat-eating speed.
+2||Slow Eater|-10|Decreases meat-eating speed.
+0||Light Eater
+1||Rationer|10|Sometimes allows you to reuse items after you eat and drink them.
+0||Carnivore
+1||Meat Lover|10|Raw Meat becomes edible. Rare and Well-done Steaks temporarily grant unlimited Stamina.
+0||Mycology
+1||Mushromancer|10|Allows the consumption of mushrooms which grant certain benefits as a result.
+0||Botany
+1||Pro Herbology|15|Increases the amount of Health recovered from eating Herbs even more than the Herbology skill.
+1||Herbology|10|Increases the amount of Health recovered from eating Herbs.
+0||Combo Rate
+1||Combination +45%|15|Increases your Combination success rate by 45%.
+1||Combination +20%|10|Increases your Combination success rate by 20%.
+2||Combination -10%|-10|Decreases your Combination success rate by 10%.
+2||Combination -20%|-15|Decreases your Combination success rate by 20%.
+0||Combo Plus
+1||Combination Pro|10|Guarantees maximum results with Combinations that can produce more than one item at a time.
+0||Speed Setup
+1||Trap Master|10|Guarantees trap Combinations will succeed, and speeds up trap- and bomb-setting time.
+0||Gathering
+1||Gathering +2|15|Often raises the number of times items can be gathered at Gathering Points.
+1||Gathering +1|10|Sometimes raises the number of times items can be gathered at Gathering Points.
+2||Gathering -1|-10|Sometimes lowers the number of times items can be gathered at Gathering Points.
+0||Honey
+1||Honey Hunter|10|Allows you to gather two Honeys or Royal Honeys at once.
+0||Charmer
+1||Charm Chaser|15|Allows you to mine two Charms at once... Maybe.
+1||Charm Collector|10|Allows you to mine two Charms at once... Maaaybe.
+0||Whim
+1||Divine Whim|15|Greatly decreases the likelihood of Pickaxes, Bug Nets, Boomerangs, Flutes, and Horns breaking.
+1||Spirit's Whim|10|Decreases the likelihood of Pickaxes, Bug Nets, Boomerangs, Flutes, and Horns breaking.
+2||Spectre's Whim|-10|Increases the likelihood of Pickaxes, Bug Nets, Boomerang, Flutes, and Horns breaking.
+2||Devil's Whim|-15|Greatly increases the likelihood of Pickaxes, Bug Nets, Boomerangs, Flutes, and Horns breaking.
+0||Fate
+1||Miraculous Luck|20|Very often increases the number of Reward Items received at the end of a Quest.
+1||Great Luck|15|Often increases the number of Reward Items received at the end of a Quest.
+1||Good Luck|10|Sometimes increases the number of Reward Items received at the end of a Quest.
+2||Bad Luck|-10|Sometimes decreases the number of Reward Items received at the end of a Quest.
+2||Horrible Luck|-15|Often decreases the number of Reward Items received at the end of a Quest.
+0||Carving
+1||Carving Celebrity|15|Increases the number of carving chances by one and prevents knockbacks while carving.
+1||Carving Pro|10|Prevents knockbacks from attacks while carving.
+0||Capturer
+1||Capture Master|15|Often increases the number of Reward Items received for captures.
+1||Capture Expert|10|Sometimes increases the number of Reward Items received for captures.
+0||Bherna
+1||Soul of Bherna|10|Combines the effects of "Fire Res +15" and "Halve Hunger".
+0||Kokoto
+1||Soul of Kokoto|10|Combines the effects of "Spirit's Whim" and "Thunder Res +15".
+0||Pokke
+1||Soul of Pokke|10|Combines the effects of "Ice Res +15" and "Gourmand".
+0||Yukumo
+1||Soul of Yukumo|10|Combines the effects of "Honey Hunter" and "Water Res +15".
+0||Soaratorium
+1||Soaratorium Soul|10|Combines the effects of "Bio Researcher" and "Dragon Res +15".
+0||Flying Pub
+1||Flying Pub Soul|10|Combines the effects of "Knockout King" and "Horn Maestro".
+0||Redhelm
+1||Redhelm Soul|10|Combines the effects of "Focus" and "Resentment".
+0||Snowbaron
+1||Snowbaron Soul|10|Combines the effects of "Evade Extender" and "Stam Recov Up".
+0||Stonefist
+1||Stonefist Soul|10|Combines the effects of "Razor Sharp", "Recoil Down +2", and "Divine Blessing".
+0||Drilltusk
+1||Drilltusk Soul|10|Combines the effects of "Adrenaline +2" and "Scavenger".
+0||Dreadqueen
+1||Dreadqueen Soul|10|Combines the effects of "Status Atk +2" and "Wide-Range +2".
+0||C.beard
+1||Crystalbeard Soul|10|Combines the effects of "Charm Chaser" and "Negate Hunger".
+0||Silverwind
+1||Silverwind Soul|10|Combines the effects of "Evasion +2" and "Critical Eye +3".
+0||Deadeye
+1||Deadeye Soul|10|Combines the effects of "Negate Stun" and "Challenger +2".
+0||Dreadking
+1||Dreadking Soul|10|Combines the effects of "Attack Up (L)" and "Windproof (Hi)".
+0||Thunderlord
+1||Thunderlord Soul|10|Combines the effects of "Latent Power +2" and "Constitution +2".
+0||Grimclaw
+1||Grimclaw Soul|10|Combines the effects of "HG Earplugs" and "Speed Eating +2".
+0||Hellblade
+1||Hellblade Soul|10|Combines the effects of "Sharpness +2", "Shot Booster", and "Speed Sharpening".
+0||Nightcloak
+1||Nightcloak Soul|10|Combines the effects of "HG Earplugs", "Reload Speed +3", and "Steady Hand".
+0||Rustrazor
+1||Rustrazor Soul|10|Combines the effects of "Guard +2" and "Quick Sheath".
+0||Soulseer
+1||Soulseer Soul|10|Combines the effects of "Critical Eye +3" and "Challenger +1".
+0||Boltreaver
+1||Boltreaver Soul|10|Combines the effects of "Critical Boost", "Bonus Shot", and "Sharpness +1".
+0||Elderfrost
+1||Elderfrost Soul|10|Combines the effects of "Marathon Runner", "Bludgeoner", and "Normal/Rapid Up".
+0||Bloodbath
+1||Bloodbath Soul|10|Combines the effects of "Attack Up (L)" and "Evasion +2".
+0||Redhelm X
+1||Redhelm Soul X|10|Combines the effects of "Resentment", "Focus", and "Marathon Runner".
+0||Snowbaron X
+1||Snowbaron Soul X|10|Combines the effects of "Evade Extender", "Mounting Master", and "Stam Recov Up".
+0||Stonefist X
+1||Stonefist Soul X|10|Combines the effects of "Razor Sharp", "Recoil Down +2", "Divine Blessing", and "Constitution +1".
+0||Drilltusk X
+1||Drilltusk Soul X|10|Combines the effects of "Adrenaline +2", "Scavenger", and "Artillery Expert".
+0||Dreadqueen X
+1||D.queen Soul X|10|Combines the effects of "Status Atk +2", "Wide-Range +2", and "Pro Herbology".
+0||Crystalbeard X
+1||C.beard Soul X|10|Combines the effects of "Charm Chaser", "Hero's Talisman", and "Negate Hunger".
+0||Silverwind X
+1||Silverwind Soul X|10|Combines the effects of "Evasion +2", "Critical Eye +3", and "Sneak".
+0||Deadeye X
+1||Deadeye Soul X|10|Combines the effects of "Negate Stun", "Challenger +2", and "Fortify".
+0||Dreadking X
+1||Dreadking Soul X|10|Combines the effects of "Windproof (Hi)", "Attack Up (L)", and "Adrenaline +1".
+0||Thunderlord X
+1||Thunderlord Soul X|10|Combines the effects of "Latent Power +2", "Constitution +2", and "Focus".
+0||Grimclaw X
+1||Grimclaw Soul X|10|Combines the effects of "Speed Eating +2", "HG Earplugs", and "Longer SP".
+0||Hellblade X
+1||Hellblade Soul X|10|Combines the effects of "Sharpness +2", "Bombardier", "Shot Booster", and "Speed Sharpening".
+0||Nightcloak X
+1||Nightcloak Soul X|10|Combines the effects of "HG Earplugs", "Reload Speed +3", "Steady Hand", and "Trap Master".
+0||Rustrazor X
+1||Rustrazor Soul X|10|Combines the effects of "Guard +2", "Quick Sheath", and "Bladescale Hone".
+0||Soulseer X
+1||Soulseer Soul X|10|Combines the effects of "Critical Eye +3" and "Challenger +2".
+0||Boltreaver X
+1||Boltreaver Soul X|10|Combines the effects of "Critical Boost", "Bonus Shot", "Sharpness +1", and "Chance Seizer".
+0||Elderfrost X
+1||Elderfrost Soul X|10|Combines the effects of "Marathon Runner", "Bludgeoner", "Normal/Rapid Up", and "Attack Up (M)".
+0||Bloodbath X
+1||Bloodbath Soul X|10|Combines the effects of "Attack Up (L)", "Evasion +2", and "Composed".
+0||D. Fencing
+1||Pro Dirty Fencer|10|Combines the effects of "Fortify", "Marathon Runner", and "Stamina Thief".
+0||Edge Lore
+1||Steady Hand|10|Combines the effects of "Mind's Eye" and "Razor Sharp".
+0||PowerEater
+1||Alloy Stomach|10|Combines the effects of "Speed Eating +2", "Meat Lover", and "Mushromancer".
+0||Mechanic
+1||Explosive Trapper|10|Combines the effects of "Bombardier" and "Trap Master".
+0||Brawn
+1||Crushing Blow|10|Combines the effects of "Stamina Thief" and "Knockout King".
+0||Prayer
+1||Benediction|10|Combines the effects of "Recovery Up" and "Divine Blessing".
+0||Covert
+1||Clandestine|10|Combines the effects of "Load Up", "Combination +20%", and "Sneak".
+0||Edgemaster
+1||Honed Blade|10|Combines the effects of "Sharpness +1" and "Attack Up (L)".
+0||SteadyHand
+1||Silver Bullet|10|Combines the effects of "Normal/Rapid Up", "Pierce/Pierce Up", and "Pellet/Spread Up".
+0||Status Res
+1||Wellness|10|Combines the effects of "Negate Poison", "Negate Paralysis", "Negate Sleep", and "Negate Stun".
+0||Fury
+1||Wrath Awoken|10|Combines the effects of "Adrenaline +2" and "Guts".
+0||Nimbleness
+1||Acrobat|10|Combines the effects of "Constitution +1" and "Evasion +1".
+0||Readiness
+1||Sheath Control|10|Combines the effects of "Punishing Draw" and "Quick Sheath".
+0||Resilience
+1||Iron Wall|10|Combines the effects of "Defense Up (M)" and "Iron Skin".
+0||Brutality
+1||Ruthlessness|10|Combines the effects of "Critical Eye +2" and "Weakness Exploit".
+0||Stalwart
+1||Shield Bearer|10|Combines the effects of "Guard Up" and "Stam Recov Up".
+0||Prudence
+1||Fleet Feet|10|Combines the effects of "Peak Performance" and "Evade Extender".
+0||Amplify
+1||Elementality|10|Combines the effects of "Element Atk Up" and "Item Use Up".
+0||Hoarding
+1||Pack Rat|10|Combines the effects of "Charm Chaser" and "Gathering +1".
+0||Avarice
+1||Bounty Hunter|10|Combines the effects of "Great Luck" and "Capture Expert".
+0||Anti-Kushala
+1||Hazefur Talisman|10|Combines the effects of "Polar Hunter", "Windproof (Hi)", and "Negate Bind".
+0||Anti-Chameleos
+1||Pyroscale Talisman|10|Combines the effects of "Negate Poison", "Anti-Theft", and "Autotracker".
+0||Anti-Teostra
+1||Steelshell Talisman|10|Combines the effects of "Tropic Hunter", "Fire Res +20", and "Bio Researcher".
+0||Torso Up
+0||Secret Arts
+1||Skill +2|10|Adds a further two Skill Points to all skills with points invested.
+0||Talisman Boost
+1||Double Talisman|10|Doubles the amount of Skill Points gained through talismans.

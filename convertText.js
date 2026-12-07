@@ -39,7 +39,47 @@ class SkillEffect {
     }
 }
 
-let activeSkillArray = []
+class Decoration {
+    constructor(name, slots, skills) {
+        this.name = name;
+        this.slots = parseInt(slots);
+        this.pos;
+        this.neg = null;
+
+        const regex1 = /(?<=\[).+?(?=\])/g
+        const regex2 = /(?<=\{).+?(?=\})/g
+        const skillString = skills.match(regex1)[0];
+        let skillStringArray = [];
+
+
+        skillString.split('||').forEach((skillString) => { skillStringArray.push(skillString.match(regex2)[0]) })
+        this.pos = new Skill(...skillStringArray[0].split('|'))
+        if (skillStringArray.length == 2) this.neg = new Skill(...skillStringArray[1].split('|'))
+    }
+
+    displayDeco() {
+        let fullString = this.name + ", " + this.slots + " slots, containing: " + this.pos.name + " +" + this.pos.points + "";
+        if (this.neg) fullString += ", " + this.neg.name + " " + this.neg.points + "";
+        return fullString;
+    }
+}
+
+class Skill {
+    constructor(name = null, points = 0) {
+        this.name = name;
+        this.points;
+        this.torsoUp = false;
+
+        if (!isNaN(points)) {
+            this.points = parseInt(points)
+        } else {
+            this.points = "\u2713";
+            this.torsoUp = true
+        }
+    }
+}
+
+let activeSkillArray = [], decoArray = [];
 
 async function convertText() {
     const startRegex = /(?<=^)(?=[A-Za-z])/g
@@ -95,25 +135,23 @@ async function convertList() {
     }
 }
 
-async function readActiveSkills() {
-    const textBox = document.getElementById("text-box")
-
-    let simpleSkillArray = []
-    let simpleskillMatrix = []
+async function readSkillFile() {
+    let skillStringArray = []
+    let skillStringMatrix = []
 
     try {
         await fetch("./data/activeskill.txt")
         .then(res => res.text())
-        .then(data => { simpleSkillArray = data.split(/\n(?=0)/g) })
+        .then(data => { skillStringArray = data.split(/\n(?=0)/g) })
     } catch (error) {
         console.error(error.message)
     }
 
-    simpleSkillArray.forEach(e => simpleskillMatrix.push(e.split('\n')))
-    simpleskillMatrix.forEach(e => {
+    skillStringArray.forEach(skillString => skillStringMatrix.push(skillString.split('\n')))
+    skillStringMatrix.forEach(stringArray => {
         let skillName, posEffectArray = [], negEffectArray = [];
-        e.forEach(f => {
-            let skillType = f.split(",");
+        stringArray.forEach(skillString => {
+            let skillType = skillString.split("||");
             switch(parseInt(skillType[0])) {
                 case 0:
                     skillName = skillType[1];
@@ -129,17 +167,38 @@ async function readActiveSkills() {
 
         activeSkillArray.push(new ActiveSkill(skillName, posEffectArray, negEffectArray))
     })
+    console.log(activeSkillArray)
+}
 
-    activeSkillArray.forEach(e => {
+async function readDecosFile() {
+    const textBox = document.getElementById("text-box")
+    let stringArray = []
+
+    try {
+        await fetch("./data/decos.txt")
+        .then(res => res.text())
+        .then(data => { stringArray = data.split('\n') })
+    } catch (error) {
+        console.error(error.message)
+    }
+
+    stringArray.forEach(string => {
+        decoArray.push(new Decoration(...string.split(',')))
+    })
+
+    decoArray.forEach(deco => {
         const stringP = document.createElement("p")
-        const text = document.createTextNode(e.displaySkill())
+        const text = document.createTextNode(deco.displayDeco())
         stringP.appendChild(text)
         textBox.appendChild(stringP)
     })
+
+    console.log(decoArray)
 }
 
 window.onload = function() {
-    convertText()
+    //convertText()
     //convertList();
-    //readActiveSkills();
+    //readSkillFile();
+    readDecosFile()
 }

@@ -30,6 +30,25 @@ class Armor {
     }
 }
 
+class Decoration {
+    constructor(name, slots, skills) {
+        this.name = name;
+        this.slots = parseInt(slots);
+        this.pos;
+        this.neg = null;
+
+        const regex1 = /(?<=\[).+?(?=\])/g
+        const regex2 = /(?<=\{).+?(?=\})/g
+        const skillString = skills.match(regex1)[0];
+        let skillStringArray = [];
+
+
+        skillString.split('||').forEach((skillString) => { skillStringArray.push(skillString.match(regex2)[0]) })
+        this.pos = new Skill(...skillStringArray[0].split('|'))
+        if (skillStringArray.length == 2) this.neg = new Skill(...skillStringArray[1].split('|'))
+    }
+}
+
 class Skill {
     constructor(name = null, points = 0) {
         this.name = name;
@@ -229,7 +248,6 @@ function filterArray() {
     }
 
     if (filters.skills) {
-        console.log(filteredArray.filter(armor => armor.skills.some(skill => skill.name == skFilter && skill.points > 0)))
         fArray = filteredArray.filter(armor => armor.skills.some(skill => skill.name == skFilter && skill.points > 0))
         filteredArray = fArray
     }
@@ -306,7 +324,6 @@ function setArmor(armor) {
             for (let i = 0; i < hRow.childElementCount - 1; i++) hRow.children[i].textContent = Object.values(filteredArray[hSelect.value])[i+5]
             currentArmorSet.head = filteredArray[hSelect.value]
             if(currentArmorSet.head.skills[0].torsoUp) { checkTorsoUp(armor) }
-            console.log(currentArmorSet)
             break;
         case 2:
             const chestP = document.getElementById("s-chest")
@@ -356,8 +373,6 @@ function updateTotal() {
     const totalRow = document.getElementById("total-row");
     const statTable = document.getElementById("stat-box-body");
 
-    // console.log(statTable)
-
     // Reset Total Row before doing math
     for(let i = 0; i < totalRow.childElementCount; i++) totalRow.children[i].textContent = "-";
 
@@ -385,18 +400,21 @@ function clearSkills(col) {
     let skillRow;
 
     // Run through rows of skillBox
-    for (let i = 0; i < skillBox.childElementCount; i++){
-        skillRow = skillBox.children[i];
-        if (skillRow.children[col].textContent != "-") {
-            skillRow.children[col].textContent = "-";
+    for (let i = 0; i < skillBox.rows.length; i++){
+        skillRow = skillBox.rows[i];
+        if (skillRow.cells[col].textContent != "-") {
+            skillRow.cells[col].textContent = "-";
 
             let j = 1, inUse = false;
 
             // Run through cells of skillRow
-            while (j < skillRow.childElementCount - 3 && inUse == false) {
-                inUse = skillRow.children[j].textContent != "-";
+            while (j < skillRow.cells.length - 3 && inUse == false) {
+                inUse = skillRow.cells[j].textContent != "-";
                 j++;
             }
+
+            skillRow.cells[6].textContent = "-";
+            skillRow.cells[7].textContent = "-";
 
             if (!inUse) {
                 skillBox.removeChild(skillRow);
@@ -416,7 +434,6 @@ function updateSkills() {
 
     armorSet.forEach((armor) => {
         if (armor.armor) {
-            //console.log(armor)
             // Run through array of skills on armor
             armor.skills.forEach(skill => {
                 let j = 0, found = false;
@@ -451,42 +468,36 @@ function updateSkills() {
 }
 
 function checkTorsoUp(selArmor) {
-    // console.log(armor)
     let armorSet = Object.values(currentArmorSet)
-    console.log(armorSet)
     if(selArmor == 2) {
         armorSet.forEach(armor => {
             if(armor.skills.length && armor.armor != 2 && armor.skills[0].torsoUp) {
-                //console.log("checking armor for Torso Up to copy chestpiece to")
-                for (let i = armor.skills.length; i > 1; i--) { 
-                    //console.log("Removed " + armor.skills[i])
-                    armor.skills.pop(i)
-                }
+                for (let i = armor.skills.length; i > 1; i--) { armor.skills.pop(i) }
                 clearSkills(armor.armor)
                 armorSet[selArmor].skills.forEach(f => armor.skills.push(f))
-                console.log(armorSet[1])
             }
         })
-    } else { 
-        console.log(armorSet[selArmor].skills.length)
-        for (let i = armorSet[selArmor].skills.length; i > 1; i--) { 
-            //console.log("Removed " + armorSet[selArmor].skills[i])
-            armorSet[selArmor].skills.pop(i)
-        }
+    } else {
+        for (let i = armorSet[selArmor].skills.length; i > 1; i--) { armorSet[selArmor].skills.pop(i) }
         armorSet[2].skills.forEach(skill => armorSet[selArmor].skills.push(skill))
     }
-    //console.log(armorSet)
+
     currentArmorSet = new ArmorSet(...armorSet)
 }
 
+// Adds skill points together for each row and stores them in Total column, 
+// calls checkSkillActivation() if skill total is high/low enough
 function totalSkills() {
     const skillBox = document.getElementById("skill-box-body");
     let skillRow, curChild, rowTotal, skillTotal;
 
+    // Loops through rows in skillBox
     for (let i = 0; i < skillBox.rows.length; i++) {
         skillRow = skillBox.rows[i];
         rowTotal = skillRow.cells[6];
         skillTotal = 0;
+
+        // Loops through point cells in skillRow and adds together points into skillTotal
         for (let j = 1; j < skillRow.cells.length - 2; j++) {
             curChild = skillRow.cells[j];
             if(skillRow.firstChild.textContent != "Torso Up" && curChild.textContent != "-") {
@@ -495,36 +506,33 @@ function totalSkills() {
         }
 
         rowTotal.textContent = skillTotal;
+        if (skillTotal >= 10 || skillTotal <= -10) checkSkillActivation();
     }
 
+    // Sorts rows in Skillbox by Total points high to low
     Array.from(skillBox.rows)
         .sort((a, b) => b.cells[6].textContent - a.cells[6].textContent)
         .forEach(tr => skillBox.appendChild(tr));
 
-    checkSkillActivation();
 }
 
-// --------------------------------------
-// --- NEEDED: ACTIVE SKILL FUNCTION ---
-// --------------------------------------
-
+// 
 function checkSkillActivation() {
     const skillBox = document.getElementById("skill-box-body");
-    let skillRow, rowTotal = 0, aSkillCell;
 
+    // Loops through rows in skillBox and grabs associated ActiveSkill from activeSkillArray
     for (let i = 0; i < skillBox.rows.length; i++) {
-        skillRow = skillBox.rows[i];
+        const skillRow = skillBox.rows[i];
         const skillName = skillRow.cells[0].textContent
-        aSkillCell = skillRow.cells[7];
         const activeSkill = activeSkillArray.find(skill => skill.name == skillName)
+        let rowTotal = 0, aSkillCell = skillRow.cells[7];
         
         if (skillName != "Torso Up") { rowTotal = parseInt(skillRow.cells[6].textContent) }
-
-        console.log(rowTotal)
 
         if (rowTotal > 0) { 
             let activate = false, i = 0;
 
+            // Loops through posTriggers of activeSkill highest to lowest and finds first trigger that activates
             while(activate == false && i < activeSkill.posTriggers.length) {
                 if(rowTotal >= activeSkill.posTriggers[i].req) {
                     activate = true;
@@ -538,9 +546,10 @@ function checkSkillActivation() {
                 }
                 i++;
             }
-        } else if (rowTotal < 0 && activeSkill.negTriggers.length > 0) {
+        } else if (activeSkill.negTriggers.length > 0) {
             let activate = false, i = activeSkill.negTriggers.length - 1;
 
+            // Loops through negTriggers of activeSkill lowest to highest and finds first trigger that activates
             while(activate == false && i >= 0) {
                 if(rowTotal <= activeSkill.negTriggers[i].req) {
                     activate = true;
@@ -596,7 +605,7 @@ async function readSkillFile() {
     skillStringMatrix.forEach(stringArray => {
         let skillName, posEffectArray = [], negEffectArray = [];
         stringArray.forEach(skillString => {
-            let skillType = skillString.split(",");
+            let skillType = skillString.split("||");
             switch(parseInt(skillType[0])) {
                 case 0:
                     skillName = skillType[1];
@@ -616,9 +625,26 @@ async function readSkillFile() {
     fillSkillSelect();
 }
 
+async function readDecosFile() {
+    let stringArray = []
+
+    try {
+        await fetch("./data/decos.txt")
+        .then(res => res.text())
+        .then(data => { stringArray = data.split('\n') })
+    } catch (error) {
+        console.error(error.message)
+    }
+
+    stringArray.forEach(string => {
+        decoArray.push(new Decoration(...string.split(',')))
+    })
+}
+
 // On start up, scan armor data file and create array of armor pieces
 // Filter appropriate armor pieces to each dropdown select
 window.onload = function () {
     readArmorFile();
     readSkillFile();
+    readDecosFile();
 }
