@@ -1,4 +1,0 @@
-what needs to happen:
-- enable selects based on armor.slots
-- filter selects based on armor.slots
-- when deco is selected, filter remaining selects (if any) by REMAINING slots (if any), but DON'T filter selected decos
