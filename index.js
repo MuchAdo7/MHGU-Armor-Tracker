@@ -34,18 +34,15 @@ class Decoration {
     constructor(name, slots, skills) {
         this.name = name;
         this.slots = parseInt(slots);
-        this.pos;
-        this.neg = null;
+        this.skills = []
 
         const regex1 = /(?<=\[).+?(?=\])/g
         const regex2 = /(?<=\{).+?(?=\})/g
         const skillString = skills.match(regex1)[0];
         let skillStringArray = [];
 
-
-        skillString.split('||').forEach((skillString) => { skillStringArray.push(skillString.match(regex2)[0]) })
-        this.pos = new Skill(...skillStringArray[0].split('|'))
-        if (skillStringArray.length == 2) this.neg = new Skill(...skillStringArray[1].split('|'))
+        skillString.split('||').forEach((skillString) => skillStringArray.push(skillString.match(regex2)[0]))
+        skillStringArray.forEach((skill) => this.skills.push(new Skill(...skill.split('|'))))
     }
 }
 
@@ -130,7 +127,7 @@ let currentArmorSet = new ArmorSet();
 let filters = new Filters();
 
 // Array variables
-let armorArray = [], filteredArray = [], activeSkillArray = [], decoArray = [];
+let armorArray = [], fArmorArray = [], activeSkillArray = [], decoArray = [];
 
 // Detects when filter toggle is turned on/off, enables or disables associated filter and then calls filterArray function
 function filterToggle(filter, toggle) {
@@ -186,7 +183,7 @@ function filterToggle(filter, toggle) {
 }
 
 // Checks which filters are enabled/disabled and filters armorArray by enabled filters, 
-// saves to filteredArray and then calls fillSelect function
+// saves to fArmorArray and then calls fillSelect function
 function filterArray() {
     const rFilter = document.getElementById("rarity-select").value
     const tFilter = document.querySelector("input[name=type]:checked").value
@@ -194,41 +191,41 @@ function filterArray() {
     const slFilter = document.querySelector("input[name=slots]:checked").value
     const skFilter = document.getElementById("skill-select").value
     let fArray = [];
-    filteredArray = armorArray;
+    fArmorArray = armorArray;
     
     if (filters.rarity){
         fArray = []
-        filteredArray.forEach(armor => { if(armor.rarity == rFilter) fArray.push(armor) })
-        filteredArray = fArray
+        fArmorArray.forEach(armor => { if(armor.rarity == rFilter) fArray.push(armor) })
+        fArmorArray = fArray
     }
 
     if (filters.type){
         fArray = []
-        filteredArray.forEach(armor => {
+        fArmorArray.forEach(armor => {
             if(tFilter == "blade") {
                 if(armor.type == 0 || armor.type == 2) fArray.push(armor)
             } else {
                 if(armor.type == 1 || armor.type == 2) fArray.push(armor)
             }
         })
-        filteredArray = fArray
+        fArmorArray = fArray
     }
     
     if (filters.gender) {
         fArray = []
-        filteredArray.forEach(armor => {
+        fArmorArray.forEach(armor => {
             if(gFilter == "male") {
                 if(armor.gender == 0 || armor.gender == 2) fArray.push(armor)
             } else {
                 if(armor.gender == 1 || armor.gender == 2) fArray.push(armor)
             }
         })
-        filteredArray = fArray
+        fArmorArray = fArray
     }
 
     if (filters.slots) {
         fArray = []
-        filteredArray.forEach(armor => {
+        fArmorArray.forEach(armor => {
             switch (slFilter) {
                 case "zero-slot":
                     if (armor.slots == 0) fArray.push(armor)
@@ -244,41 +241,114 @@ function filterArray() {
                     break;
             }
         })
-        filteredArray = fArray
+        fArmorArray = fArray
     }
 
     if (filters.skills) {
-        fArray = filteredArray.filter(armor => armor.skills.some(skill => skill.name == skFilter && skill.points > 0))
-        filteredArray = fArray
+        fArray = fArmorArray.filter(armor => armor.skills.some(skill => skill.name == skFilter && skill.points > 0))
+        fArmorArray = fArray
     }
 
     fillSelect();
 }
 
 
-function fillDecoSelect(armor) {
+function enableDecoSelect(armor) {
     const armorRow = document.getElementById("stat-box-body").rows[armor.armor - 1]
-    let slotSelects = armorRow.cells[8].querySelectorAll("select"), fDecoArray = [];
+    let slotSelects = armorRow.cells[8].querySelectorAll("select");
 
     slotSelects.forEach(select => select.disabled = true);
-    for (let i = 0; i < armor.slots; i++) {
-        slotSelects[i].disabled = false;
-        fDecoArray = decoArray.filter(deco => deco.slots <= armor.slots)
+    for (let i = 0; i < armor.slots; i++) { slotSelects[i].disabled = false };
 
-        fDecoArray.forEach((deco, j) => {
-            slotSelects[i].options[j+1] = new Option(deco.name, j+1)
-        })
-    }
+    fillDecoSelect(armor)
 }
 
-// ---------------------------------------------
-// --- NEEDED: DECO SELECT VALIDATE FUNCTION ---
-// ---------------------------------------------
+// Fills empty deco selects with decorations as big or smaller than remaining number of slots in associated armor
+// -- NEEDED: Figure out how to 
+function fillDecoSelect(armor) {
+    const armorRow = document.getElementById("stat-box-body").rows[armor.armor - 1]
+    let slotSelects = armorRow.cells[8].querySelectorAll("select"), fDecoArray = [], remainingSlots = armor.slots;
 
-// ------------------------------------
-// --- NEEDED: DECO ARMOR FUNCTION ---
-// ------------------------------------
+    console.log(remainingSlots)
+    slotSelects.forEach((select) => {
+        if (!remainingSlots) select.value = 0;
+        // console.log("Armor " + armor.armor + ", Deco " + i + ": " + select.value)
+        const selDeco = decoArray[select.value - 1];
+        if (selDeco) remainingSlots -= selDeco.slots;
+    })
+    
+    // console.log(decoArray.filter(deco => deco.slots <= remainingSlots))
+    
+    slotSelects.forEach(select => {
+        if (!parseInt(select.value)) {
+            for(let j = select.options.length; j >= 1; j--) { select.remove(j) }
+            fDecoArray = decoArray.filter(deco => deco.slots <= remainingSlots)
 
+            fDecoArray.forEach((deco, j) => { 
+                select.options[j+1] = new Option(deco.name, decoArray.findIndex(i => i.name == deco.name) + 1) 
+            })
+            //console.log(select.options)
+        }
+    })
+    console.log(armor)
+}
+
+// Adds selected decos to associated armor pieces in currentArmorSet
+function decoToArmor(armorType) {
+    switch(armorType) {
+        case 1:
+            fillDecoSelect(currentArmorSet.head);
+            
+            hSlotSelects = document.querySelectorAll("#head-slots > select")
+            hSlotSelects.forEach((select, i) => {
+                if (select.value) {
+                    currentArmorSet.head.decos[i] = decoArray[select.value - 1];
+                }
+            })
+            // console.log(currentArmorSet.head)
+            break;
+        case 2:
+            fillDecoSelect(currentArmorSet.chest);
+            
+            cSlotSelects = document.querySelectorAll("#chest-slots > select")
+            cSlotSelects.forEach((select, i) => {
+                if (select.value) currentArmorSet.chest.decos[i] = decoArray[select.value - 1];
+            })
+            break;
+        case 3:
+            fillDecoSelect(currentArmorSet.arms);
+            
+            aSlotSelects = document.querySelectorAll("#arms-slots > select")
+            aSlotSelects.forEach((select, i) => {
+                if (select.value) currentArmorSet.arms.decos[i] = decoArray[select.value - 1];
+            })
+            break;
+        case 4:
+            fillDecoSelect(currentArmorSet.waist);
+            
+            wSlotSelects = document.querySelectorAll("#waist-slots > select")
+            wSlotSelects.forEach((select, i) => {
+                //console.log()
+                if (select.value) currentArmorSet.waist.decos[i] = decoArray[select.value - 1];
+            })
+            // console.log(currentArmorSet.waist)
+            break;
+        case 5:
+            fillDecoSelect(currentArmorSet.legs);
+            
+            lSlotSelects = document.querySelectorAll("#legs-slots > select")
+            lSlotSelects.forEach((select, i) => {
+                if (select.value) currentArmorSet.legs.decos[i] = decoArray[select.value - 1];
+            })
+            break;
+        default:
+            break;
+    }
+
+    clearSkills(armorType);
+    updateSkills()
+    updateTotal();
+}
 
 // Clears armor selects before selects get refilled
 function clearSelect() {
@@ -295,7 +365,7 @@ function clearSelect() {
 // Fills select dropdowns with appropriate armor pieces
 function fillSelect() {
     clearSelect();
-    filteredArray.forEach((armor, i) => {
+    fArmorArray.forEach((armor, i) => {
         switch(armor.armor) {
             case 1:
                 const hSelect = document.getElementById('select-head');
@@ -319,7 +389,7 @@ function fillSelect() {
                 break;
         }
     })
-    for(let i = 0; i < filteredArray.length; i++) {
+    for(let i = 0; i < fArmorArray.length; i++) {
     }
 }
 
@@ -332,62 +402,62 @@ function fillSkillSelect() {
 }
 
 // Fills table information for selected armor piece
-function setArmor(armor) {
-    switch(armor) {
+function setArmor(armorType) {
+    switch(armorType) {
         case 1:
             const headP = document.getElementById("s-head")
             const hSelect = document.getElementById("select-head");
             const hRow = document.getElementById("head-row");
-            headP.textContent = filteredArray[hSelect.value].name
+            headP.textContent = fArmorArray[hSelect.value].name
             // Set textContent for each cell in head row to values of selected head armor (act appropriately for other cases)
-            for (let i = 0; i < hRow.childElementCount - 1; i++) hRow.children[i].textContent = Object.values(filteredArray[hSelect.value])[i+5]
-            currentArmorSet.head = filteredArray[hSelect.value]
-            fillDecoSelect(currentArmorSet.head);
-            if(currentArmorSet.head.skills[0].torsoUp) { checkTorsoUp(armor) }
+            for (let i = 0; i < hRow.childElementCount - 1; i++) hRow.children[i].textContent = Object.values(fArmorArray[hSelect.value])[i+5]
+            currentArmorSet.head = fArmorArray[hSelect.value]
+            enableDecoSelect(currentArmorSet.head);
+            // if(currentArmorSet.head.skills[0].torsoUp) { checkTorsoUp(armorType) }
             break;
         case 2:
             const chestP = document.getElementById("s-chest")
             const cSelect = document.getElementById("select-chest");
             const cRow = document.getElementById("chest-row");
-            chestP.textContent = filteredArray[cSelect.value].name
-            for (let i = 0; i < cRow.childElementCount - 1; i++) cRow.children[i].textContent = Object.values(filteredArray[cSelect.value])[i+5]
-            currentArmorSet.chest = filteredArray[cSelect.value]
-            fillDecoSelect(currentArmorSet.chest);
-            checkTorsoUp(armor)
+            chestP.textContent = fArmorArray[cSelect.value].name
+            for (let i = 0; i < cRow.childElementCount - 1; i++) cRow.children[i].textContent = Object.values(fArmorArray[cSelect.value])[i+5]
+            currentArmorSet.chest = fArmorArray[cSelect.value]
+            enableDecoSelect(currentArmorSet.chest);
+            // checkTorsoUp(armorType)
             break;
         case 3:
             const armsP = document.getElementById("s-arms")
             const aSelect = document.getElementById("select-arms");
             const aRow = document.getElementById("arms-row");
-            armsP.textContent = filteredArray[aSelect.value].name
-            for (let i = 0; i < aRow.childElementCount - 1; i++) aRow.children[i].textContent = Object.values(filteredArray[aSelect.value])[i+5]
-            currentArmorSet.arms = filteredArray[aSelect.value]
-            fillDecoSelect(currentArmorSet.arms);
-            if(currentArmorSet.arms.skills[0].torsoUp) checkTorsoUp(armor)
+            armsP.textContent = fArmorArray[aSelect.value].name
+            for (let i = 0; i < aRow.childElementCount - 1; i++) aRow.children[i].textContent = Object.values(fArmorArray[aSelect.value])[i+5]
+            currentArmorSet.arms = fArmorArray[aSelect.value]
+            enableDecoSelect(currentArmorSet.arms);
+            // if(currentArmorSet.arms.skills[0].torsoUp) checkTorsoUp(armorType)
             break;
         case 4:
             const waistP = document.getElementById("s-waist")
             const wSelect = document.getElementById("select-waist");
             const wRow = document.getElementById("waist-row");
-            waistP.textContent = filteredArray[wSelect.value].name
-            for (let i = 0; i < wRow.childElementCount - 1; i++) wRow.children[i].textContent = Object.values(filteredArray[wSelect.value])[i+5]
-            currentArmorSet.waist = filteredArray[wSelect.value]
-            fillDecoSelect(currentArmorSet.waist);
-            if(currentArmorSet.waist.skills[0].torsoUp) checkTorsoUp(armor)
+            waistP.textContent = fArmorArray[wSelect.value].name
+            for (let i = 0; i < wRow.childElementCount - 1; i++) wRow.children[i].textContent = Object.values(fArmorArray[wSelect.value])[i+5]
+            currentArmorSet.waist = fArmorArray[wSelect.value]
+            enableDecoSelect(currentArmorSet.waist);
+            // if(currentArmorSet.waist.skills[0].torsoUp) checkTorsoUp(armorType)
             break;
         case 5:
             const legsP = document.getElementById("s-legs")
             const lSelect = document.getElementById("select-legs");
             const lRow = document.getElementById("legs-row");
-            legsP.textContent = filteredArray[lSelect.value].name
-            for (let i = 0; i < lRow.childElementCount - 1; i++) lRow.children[i].textContent = Object.values(filteredArray[lSelect.value])[i+5]
-            currentArmorSet.legs = filteredArray[lSelect.value]
-            fillDecoSelect(currentArmorSet.legs);
-            if(currentArmorSet.legs.skills[0].torsoUp) checkTorsoUp(armor)
+            legsP.textContent = fArmorArray[lSelect.value].name
+            for (let i = 0; i < lRow.childElementCount - 1; i++) lRow.children[i].textContent = Object.values(fArmorArray[lSelect.value])[i+5]
+            currentArmorSet.legs = fArmorArray[lSelect.value]
+            enableDecoSelect(currentArmorSet.legs);
+            // if(currentArmorSet.legs.skills[0].torsoUp) checkTorsoUp(armorType)
             break;
     }
 
-    clearSkills(armor);
+    clearSkills(armorType);
     updateSkills()
     updateTotal();
 }
@@ -457,7 +527,23 @@ function updateSkills() {
     let skillRow;
 
     armorSet.forEach((armor) => {
+        //console.log(armor)
+        
         if (armor.armor) {
+            checkTorsoUp(armor.armor)
+            armor.decos.forEach(deco => {
+                if(deco) {
+                    deco.skills.forEach(dSkill => {
+                        const found = armor.skills.find(skill => skill.name == dSkill.name)
+                        if (found) {
+                            armor.skills.points += dSkill.points;
+                        } else {
+                            armor.skills.push(dSkill)
+                        }
+                    })
+                }
+            })
+
             // Run through array of skills on armor
             armor.skills.forEach(skill => {
                 let j = 0, found = false;
@@ -497,11 +583,13 @@ function checkTorsoUp(selArmor) {
         armorSet.forEach(armor => {
             if(armor.skills.length && armor.armor != 2 && armor.skills[0].torsoUp) {
                 for (let i = armor.skills.length; i > 1; i--) { armor.skills.pop(i) }
+                for (let i = armor.decos.length; i > 1; i--) { armor.decos.pop(i) }
                 clearSkills(armor.armor)
-                armorSet[selArmor].skills.forEach(f => armor.skills.push(f))
+                armorSet[selArmor].skills.forEach(skill => armor.skills.push(skill))
+                armor.decos = armorSet[selArmor].decos;
             }
         })
-    } else {
+    } else if (armorSet[selArmor].skills[0].torsoUp) {
         for (let i = armorSet[selArmor].skills.length; i > 1; i--) { armorSet[selArmor].skills.pop(i) }
         armorSet[2].skills.forEach(skill => armorSet[selArmor].skills.push(skill))
     }
@@ -663,12 +751,13 @@ async function readDecosFile() {
     stringArray.forEach(string => {
         decoArray.push(new Decoration(...string.split(',')))
     })
+    // console.log(decoArray)
 }
 
 // On start up, scan armor data file and create array of armor pieces
 // Filter appropriate armor pieces to each dropdown select
 window.onload = function () {
-    readArmorFile();
-    readSkillFile();
     readDecosFile();
+    readSkillFile();
+    readArmorFile();
 }
