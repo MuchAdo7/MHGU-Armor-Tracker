@@ -257,7 +257,10 @@ function enableDecoSelect(armor) {
     const armorRow = document.getElementById("stat-box-body").rows[armor.armor - 1]
     let slotSelects = armorRow.cells[8].querySelectorAll("select");
 
-    slotSelects.forEach(select => select.disabled = true);
+    slotSelects.forEach(select => {
+        select.value = 0;
+        select.disabled = true;
+    });
     for (let i = 0; i < armor.slots; i++) { slotSelects[i].disabled = false };
 
     fillDecoSelect(armor)
@@ -269,7 +272,7 @@ function fillDecoSelect(armor) {
     const armorRow = document.getElementById("stat-box-body").rows[armor.armor - 1]
     let slotSelects = armorRow.cells[8].querySelectorAll("select"), fDecoArray = [], remainingSlots = armor.slots;
 
-    console.log(remainingSlots)
+    // console.log(remainingSlots)
     slotSelects.forEach((select) => {
         if (!remainingSlots) select.value = 0;
         // console.log("Armor " + armor.armor + ", Deco " + i + ": " + select.value)
@@ -290,7 +293,7 @@ function fillDecoSelect(armor) {
             //console.log(select.options)
         }
     })
-    console.log(armor)
+    // console.log(armor)
 }
 
 // Adds selected decos to associated armor pieces in currentArmorSet
@@ -301,10 +304,9 @@ function decoToArmor(armorType) {
             
             hSlotSelects = document.querySelectorAll("#head-slots > select")
             hSlotSelects.forEach((select, i) => {
-                if (select.value) {
-                    currentArmorSet.head.decos[i] = decoArray[select.value - 1];
-                }
+                if (select.value) { currentArmorSet.head.decos[i] = decoArray[select.value - 1] }
             })
+            if(currentArmorSet.head.skills[0].torsoUp) checkTorsoUp(armorType)
             // console.log(currentArmorSet.head)
             break;
         case 2:
@@ -314,6 +316,7 @@ function decoToArmor(armorType) {
             cSlotSelects.forEach((select, i) => {
                 if (select.value) currentArmorSet.chest.decos[i] = decoArray[select.value - 1];
             })
+            checkTorsoUp(armorType)
             break;
         case 3:
             fillDecoSelect(currentArmorSet.arms);
@@ -322,16 +325,16 @@ function decoToArmor(armorType) {
             aSlotSelects.forEach((select, i) => {
                 if (select.value) currentArmorSet.arms.decos[i] = decoArray[select.value - 1];
             })
+            if(currentArmorSet.arms.skills[0].torsoUp) checkTorsoUp(armorType)
             break;
         case 4:
             fillDecoSelect(currentArmorSet.waist);
             
             wSlotSelects = document.querySelectorAll("#waist-slots > select")
             wSlotSelects.forEach((select, i) => {
-                //console.log()
                 if (select.value) currentArmorSet.waist.decos[i] = decoArray[select.value - 1];
             })
-            // console.log(currentArmorSet.waist)
+            if(currentArmorSet.waist.skills[0].torsoUp) checkTorsoUp(armorType)
             break;
         case 5:
             fillDecoSelect(currentArmorSet.legs);
@@ -340,14 +343,17 @@ function decoToArmor(armorType) {
             lSlotSelects.forEach((select, i) => {
                 if (select.value) currentArmorSet.legs.decos[i] = decoArray[select.value - 1];
             })
-            break;
-        default:
+            if(currentArmorSet.legs.skills[0].torsoUp) checkTorsoUp(armorType)
             break;
     }
 
     clearSkills(armorType);
     updateSkills()
     updateTotal();
+}
+
+function clearDecoSelect(armorType) {
+
 }
 
 // Clears armor selects before selects get refilled
@@ -413,7 +419,7 @@ function setArmor(armorType) {
             for (let i = 0; i < hRow.childElementCount - 1; i++) hRow.children[i].textContent = Object.values(fArmorArray[hSelect.value])[i+5]
             currentArmorSet.head = fArmorArray[hSelect.value]
             enableDecoSelect(currentArmorSet.head);
-            // if(currentArmorSet.head.skills[0].torsoUp) { checkTorsoUp(armorType) }
+            if(currentArmorSet.head.skills[0].torsoUp) { checkTorsoUp(armorType) }
             break;
         case 2:
             const chestP = document.getElementById("s-chest")
@@ -423,7 +429,7 @@ function setArmor(armorType) {
             for (let i = 0; i < cRow.childElementCount - 1; i++) cRow.children[i].textContent = Object.values(fArmorArray[cSelect.value])[i+5]
             currentArmorSet.chest = fArmorArray[cSelect.value]
             enableDecoSelect(currentArmorSet.chest);
-            // checkTorsoUp(armorType)
+            checkTorsoUp(armorType)
             break;
         case 3:
             const armsP = document.getElementById("s-arms")
@@ -433,7 +439,7 @@ function setArmor(armorType) {
             for (let i = 0; i < aRow.childElementCount - 1; i++) aRow.children[i].textContent = Object.values(fArmorArray[aSelect.value])[i+5]
             currentArmorSet.arms = fArmorArray[aSelect.value]
             enableDecoSelect(currentArmorSet.arms);
-            // if(currentArmorSet.arms.skills[0].torsoUp) checkTorsoUp(armorType)
+            if(currentArmorSet.arms.skills[0].torsoUp) checkTorsoUp(armorType)
             break;
         case 4:
             const waistP = document.getElementById("s-waist")
@@ -443,7 +449,7 @@ function setArmor(armorType) {
             for (let i = 0; i < wRow.childElementCount - 1; i++) wRow.children[i].textContent = Object.values(fArmorArray[wSelect.value])[i+5]
             currentArmorSet.waist = fArmorArray[wSelect.value]
             enableDecoSelect(currentArmorSet.waist);
-            // if(currentArmorSet.waist.skills[0].torsoUp) checkTorsoUp(armorType)
+            if(currentArmorSet.waist.skills[0].torsoUp) checkTorsoUp(armorType)
             break;
         case 5:
             const legsP = document.getElementById("s-legs")
@@ -453,7 +459,7 @@ function setArmor(armorType) {
             for (let i = 0; i < lRow.childElementCount - 1; i++) lRow.children[i].textContent = Object.values(fArmorArray[lSelect.value])[i+5]
             currentArmorSet.legs = fArmorArray[lSelect.value]
             enableDecoSelect(currentArmorSet.legs);
-            // if(currentArmorSet.legs.skills[0].torsoUp) checkTorsoUp(armorType)
+            if(currentArmorSet.legs.skills[0].torsoUp) checkTorsoUp(armorType)
             break;
     }
 
@@ -525,27 +531,18 @@ function updateSkills() {
     const skillBox = document.getElementById("skill-box-body");
     const armorSet = Object.values(currentArmorSet);
     let skillRow;
-
+    
     armorSet.forEach((armor) => {
-        //console.log(armor)
+        let skillArray = []
+
+        // console.log(armor)
         
         if (armor.armor) {
-            checkTorsoUp(armor.armor)
-            armor.decos.forEach(deco => {
-                if(deco) {
-                    deco.skills.forEach(dSkill => {
-                        const found = armor.skills.find(skill => skill.name == dSkill.name)
-                        if (found) {
-                            armor.skills.points += dSkill.points;
-                        } else {
-                            armor.skills.push(dSkill)
-                        }
-                    })
-                }
-            })
+            armor.skills.forEach(skill => skillArray.push(skill))
+            armor.decos.forEach(deco => { if(deco) deco.skills.forEach(skill => skillArray.push(skill)) })
 
             // Run through array of skills on armor
-            armor.skills.forEach(skill => {
+            skillArray.forEach(skill => {
                 let j = 0, found = false;
 
                 // Run through rows of skillBox
@@ -574,11 +571,14 @@ function updateSkills() {
         }
     })
 
+    console.log(currentArmorSet)
     totalSkills()
 }
 
 function checkTorsoUp(selArmor) {
     let armorSet = Object.values(currentArmorSet)
+    console.log("Num Skills: " + armorSet[selArmor].skills.length)
+    console.log("Armor Type: " + armorSet[selArmor].armor)
     if(selArmor == 2) {
         armorSet.forEach(armor => {
             if(armor.skills.length && armor.armor != 2 && armor.skills[0].torsoUp) {
@@ -589,9 +589,12 @@ function checkTorsoUp(selArmor) {
                 armor.decos = armorSet[selArmor].decos;
             }
         })
-    } else if (armorSet[selArmor].skills[0].torsoUp) {
+    } else if (armorSet[selArmor].skills.length && armorSet[selArmor].skills[0].torsoUp) {
         for (let i = armorSet[selArmor].skills.length; i > 1; i--) { armorSet[selArmor].skills.pop(i) }
+        for (let i = armorSet[selArmor].decos.length; i > 1; i--) { armorSet[selArmor].decos.pop(i) }
         armorSet[2].skills.forEach(skill => armorSet[selArmor].skills.push(skill))
+        console.log(selArmor)
+        armorSet[selArmor].decos = armorSet[2].decos;
     }
 
     currentArmorSet = new ArmorSet(...armorSet)
